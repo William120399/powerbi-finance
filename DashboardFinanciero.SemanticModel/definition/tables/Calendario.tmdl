@@ -1,0 +1,89 @@
+/// Calendario, una fila por día, desde el primer mes del libro mayor hasta el final del próximo año. Marcada como tabla de fechas.
+table Calendario
+	lineageTag: a2b16cef-3725-5bcc-9283-9c6b0eaf7032
+	dataCategory: Time
+
+	column Fecha
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 4f7186bd-bd53-521a-b521-a3629523608a
+		summarizeBy: none
+		sourceColumn: [Fecha]
+
+		annotation SummarizationSetBy = User
+
+	column Año
+		dataType: int64
+		formatString: 0
+		lineageTag: eedf890c-d711-5cde-9500-a93a83fef133
+		summarizeBy: none
+		sourceColumn: [Año]
+
+		annotation SummarizationSetBy = User
+
+	column 'Número de mes'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d39d642b-a999-512a-a29a-a43733ba2177
+		summarizeBy: none
+		sourceColumn: [Número de mes]
+
+		annotation SummarizationSetBy = User
+
+	column Mes
+		dataType: string
+		lineageTag: 32d8b205-7f4f-5e5d-a694-cc97554be3a6
+		summarizeBy: none
+		sourceColumn: [Mes]
+		sortByColumn: 'Número de mes'
+
+		annotation SummarizationSetBy = User
+
+	/// Número corrido de mes, sirve para ordenar Mes y año.
+	column 'Índice de mes'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4a7fcecb-9d9c-507d-93ee-f92fb3fab503
+		summarizeBy: none
+		sourceColumn: [Índice de mes]
+
+		annotation SummarizationSetBy = User
+
+	column 'Mes y año'
+		dataType: string
+		lineageTag: ae1fa13a-ca1f-5990-895a-a42dbe1be239
+		summarizeBy: none
+		sourceColumn: [Mes y año]
+		sortByColumn: 'Índice de mes'
+
+		annotation SummarizationSetBy = User
+
+	/// 0 es el último mes cerrado, -1 el anterior y 1 el primer mes pronosticado.
+	column 'Meses desde el cierre'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b6e4fbc-a458-5f0a-8557-b75b0f97e937
+		summarizeBy: none
+		sourceColumn: [Meses desde el cierre]
+
+		annotation SummarizationSetBy = User
+
+	partition Calendario = calculated
+		mode: import
+		source =
+				VAR PrimerMes = MIN('Libro mayor'[Mes])
+				VAR UltimoCierre = MAX('Libro mayor'[Mes])
+				RETURN
+				    ADDCOLUMNS(
+				        SELECTCOLUMNS(CALENDAR(PrimerMes, DATE(YEAR(UltimoCierre) + 1, 12, 31)), "Fecha", [Date]),
+				        "Año", YEAR([Fecha]),
+				        "Número de mes", MONTH([Fecha]),
+				        "Mes", MID("EneFebMarAbrMayJunJulAgoSepOctNovDic", MONTH([Fecha]) * 3 - 2, 3),
+				        "Índice de mes", YEAR([Fecha]) * 12 + MONTH([Fecha]),
+				        "Mes y año", MID("EneFebMarAbrMayJunJulAgoSepOctNovDic", MONTH([Fecha]) * 3 - 2, 3) & " " & YEAR([Fecha]),
+				        "Meses desde el cierre", DATEDIFF(UltimoCierre, [Fecha], MONTH)
+				    )
+

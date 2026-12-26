@@ -1,0 +1,26 @@
+/// Control de escenario: clientes que pagan más tarde (positivo) o antes (negativo), en días.
+table 'Cambio en días de cobro'
+	lineageTag: e29809c1-94c1-5a66-96db-8bd7367789a7
+
+	/// Cambio en días de cobro elegido.
+	measure 'Cambio en días de cobro elegido' = SELECTEDVALUE('Cambio en días de cobro'[Cambio en días de cobro], 0)
+		formatString: 0" días"
+		lineageTag: f5a7deb2-5697-56a5-bb17-b8c3ad251791
+
+	column 'Cambio en días de cobro'
+		formatString: 0" días"
+		lineageTag: 8aa260d5-9b6d-59ef-b835-cd2f790a7ff8
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Cambio en días de cobro' = calculated
+		mode: import
+		source = GENERATESERIES(-15, 15, 1)
+

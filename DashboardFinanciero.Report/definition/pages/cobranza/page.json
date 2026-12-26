@@ -1,0 +1,50 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "cobranza",
+  "displayName": "Cobranza",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "days_trend",
+      "target": "rail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "days_trend",
+      "target": "brand",
+      "type": "NoFilter"
+    },
+    {
+      "source": "days_trend",
+      "target": "page_menu",
+      "type": "NoFilter"
+    },
+    {
+      "source": "days_trend",
+      "target": "sample_note",
+      "type": "NoFilter"
+    },
+    {
+      "source": "days_trend",
+      "target": "headline",
+      "type": "NoFilter"
+    },
+    {
+      "source": "days_trend",
+      "target": "kpi_values",
+      "type": "NoFilter"
+    },
+    {
+      "source": "days_trend",
+      "target": "aging",
+      "type": "NoFilter"
+    },
+    {
+      "source": "days_trend",
+      "target": "customers",
+      "type": "NoFilter"
+    }
+  ]
+}

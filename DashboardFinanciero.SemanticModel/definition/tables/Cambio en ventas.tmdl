@@ -1,0 +1,26 @@
+/// Control de escenario: ventas por encima o por debajo del pronóstico, en porcentaje.
+table 'Cambio en ventas'
+	lineageTag: 3e2012cb-6ac7-5cf8-ab6a-4de763b42299
+
+	/// Cambio en ventas elegido, en porcentaje.
+	measure 'Cambio en ventas elegido' = SELECTEDVALUE('Cambio en ventas'[Cambio en ventas], 0)
+		formatString: 0\%
+		lineageTag: 3181e202-fc6c-51b0-bbd0-19d4fcc436ff
+
+	column 'Cambio en ventas'
+		formatString: 0\%
+		lineageTag: cdf31574-6244-50bd-a6cf-25157715a3e6
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Cambio en ventas' = calculated
+		mode: import
+		source = GENERATESERIES(-20, 20, 1)
+

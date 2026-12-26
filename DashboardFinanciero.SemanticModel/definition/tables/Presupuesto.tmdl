@@ -1,0 +1,66 @@
+/// Presupuesto con el mismo detalle que el libro mayor, desde 2024.
+table Presupuesto
+	lineageTag: 1ee9749c-1089-5c10-b057-96e26e9238da
+
+	column Mes
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 9fcedc34-843f-5a3f-aea6-185e71353ec3
+		summarizeBy: none
+		sourceColumn: Mes
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Código de cuenta'
+		dataType: string
+		isHidden
+		lineageTag: 54b34340-6c82-56a9-bb51-aa4fbcaca656
+		summarizeBy: none
+		sourceColumn: Código de cuenta
+
+		annotation SummarizationSetBy = User
+
+	column Área
+		dataType: string
+		isHidden
+		lineageTag: bdd2cbd1-7e12-5b70-a32e-01e006aa882f
+		summarizeBy: none
+		sourceColumn: Área
+
+		annotation SummarizationSetBy = User
+
+	column Producto
+		dataType: string
+		isHidden
+		lineageTag: 368db2c3-3c8c-5f1d-b02a-4cf8f362db86
+		summarizeBy: none
+		sourceColumn: Producto
+
+		annotation SummarizationSetBy = User
+
+	column Importe
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 876e32b5-6cfe-5280-89ee-f7230e10851d
+		summarizeBy: none
+		sourceColumn: Importe
+
+		annotation SummarizationSetBy = User
+
+	partition Presupuesto = m
+		mode: import
+		source =
+				let
+				    Origen = LeerCsv("presupuesto.csv"),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"Mes", type date}, {"Código de cuenta", type text}, {"Área", type text}, {"Producto", type text}, {"Importe", Int64.Type}}, "en-US"),
+				    ConArea = Table.ReplaceValue(Tipos, "", "Toda la empresa", Replacer.ReplaceValue, {"Área"}),
+				    Resultado = Table.ReplaceValue(ConArea, "", "Sin producto", Replacer.ReplaceValue, {"Producto"})
+				in
+				    Resultado
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,295 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1941.526972386936,
+            "y": 354.62087968661103
+          },
+          "nodeIndex": "_Medidas",
+          "nodeLineageTag": "6f8fe46e-56d5-5f5a-9643-eb5081f436ec",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1081.3105668200285,
+            "y": 108.71746189891019
+          },
+          "nodeIndex": "Área",
+          "nodeLineageTag": "5aba2577-8c14-5ef7-971b-f3dad0085f75",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2225.526972386936,
+            "y": 392.62087968661103
+          },
+          "nodeIndex": "Caja mínima",
+          "nodeLineageTag": "fa0bbf5f-83f8-5109-9ed1-cc5cff4acc82",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 496.52451787302982,
+            "y": 358.15377745126489
+          },
+          "nodeIndex": "Calendario",
+          "nodeLineageTag": "a2b16cef-3725-5bcc-9283-9c6b0eaf7032",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2509.526972386936,
+            "y": 392.62087968661103
+          },
+          "nodeIndex": "Cambio en días de cobro",
+          "nodeLineageTag": "e29809c1-94c1-5a66-96db-8bd7367789a7",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2793.526972386936,
+            "y": 392.62087968661103
+          },
+          "nodeIndex": "Cambio en margen",
+          "nodeLineageTag": "5b5552d7-125f-547c-9c4d-d18033a476b7",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3077.526972386936,
+            "y": 392.62087968661103
+          },
+          "nodeIndex": "Cambio en ventas",
+          "nodeLineageTag": "3e2012cb-6ac7-5cf8-ab6a-4de763b42299",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3361.526972386936,
+            "y": 440.62087968661103
+          },
+          "nodeIndex": "Causa del puente",
+          "nodeLineageTag": "3f28966f-aae8-54f6-8763-4f7420568afa",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1707.526972386936,
+            "y": 366.62087968661103
+          },
+          "nodeIndex": "Cliente",
+          "nodeLineageTag": "61ebf54f-e7f1-5189-be36-126503c98d2d",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1139.526972386936,
+            "y": 380.53648489283188
+          },
+          "nodeIndex": "Cuenta",
+          "nodeLineageTag": "dda6ff63-2a20-56a1-acde-c203a8de5854",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3645.526972386936,
+            "y": 440.62087968661103
+          },
+          "nodeIndex": "Escenario del puente",
+          "nodeLineageTag": "5d70ee16-d4c1-5466-9c8f-e370d9a3e53d",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3929.526972386936,
+            "y": 392.62087968661103
+          },
+          "nodeIndex": "Estado de resultados",
+          "nodeLineageTag": "9f1dca9b-d040-581c-9f4f-575e41dbc626",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1423.526972386936,
+            "y": 318.62087968661103
+          },
+          "nodeIndex": "Facturas pendientes",
+          "nodeLineageTag": "75cd91cc-32b0-5d9e-a383-729b77c0a240",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 847.50319191930635,
+            "y": 507.31193967690069
+          },
+          "nodeIndex": "Libro mayor",
+          "nodeLineageTag": "da6f72b5-95c3-54f7-9285-a58df307f679",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 360.40147535254732
+          },
+          "nodeIndex": "Movimientos de caja",
+          "nodeLineageTag": "b66eb8ea-5155-5f93-b3c2-de40777f17fe",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 788.54913253055588,
+            "y": 243.07991007618421
+          },
+          "nodeIndex": "Presupuesto",
+          "nodeLineageTag": "1ee9749c-1089-5c10-b057-96e26e9238da",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 917.12492563119815,
+            "y": 762.3575630534524
+          },
+          "nodeIndex": "Producto",
+          "nodeLineageTag": "b665442f-9504-509d-9a38-c2292f0464af",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 249.53173394966097,
+            "y": 659.24175937322207
+          },
+          "nodeIndex": "Pronóstico de caja",
+          "nodeLineageTag": "bb76088a-4107-5467-a796-fe0fc03ba0ad",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 221.57630844558457,
+            "y": 54.385663761900332
+          },
+          "nodeIndex": "Prueba del pronóstico",
+          "nodeLineageTag": "fa7ef99e-b47f-5d9a-861c-7100b5b93de7",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 514.39907272164135,
+            "y": -50
+          },
+          "nodeIndex": "Saldos",
+          "nodeLineageTag": "e8d02c0b-238c-527e-a98f-b1fc50f40ab1",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4213.526972386936,
+            "y": 440.62087968661103
+          },
+          "nodeIndex": "Vista de tiempo",
+          "nodeLineageTag": "2fbe8de0-bc59-514a-8a0a-2c48e9343f34",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas las tablas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas las tablas",
+  "defaultDiagram": "Todas las tablas"
+}

@@ -1,0 +1,42 @@
+/// Líneas de producto. El gasto no se reparte por producto.
+table Producto
+	lineageTag: b665442f-9504-509d-9a38-c2292f0464af
+
+	column Producto
+		dataType: string
+		isKey
+		lineageTag: 1f4256c9-b7fe-59f1-b2a5-230cbe73d19b
+		summarizeBy: none
+		sourceColumn: Producto
+		sortByColumn: 'Orden de producto'
+
+		annotation SummarizationSetBy = User
+
+	column 'Orden de producto'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d263621f-97cb-570c-9a47-b5a683ab8e29
+		summarizeBy: none
+		sourceColumn: Orden de producto
+
+		annotation SummarizationSetBy = User
+
+	partition Producto = m
+		mode: import
+		source =
+				let
+				    Origen = #table(
+				        type table [Producto = text, #"Orden de producto" = Int64.Type],
+				        {
+				            {"Café en grano", 1},
+				            {"Equipos", 2},
+				            {"Servicio técnico", 3},
+				            {"Sin producto", 4}
+				        }
+				    )
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+

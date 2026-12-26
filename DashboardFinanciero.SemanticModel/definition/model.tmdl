@@ -1,0 +1,39 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["CarpetaDatos", "LeerCsv", "Cuenta", "Área", "Producto", "Cliente", "Libro mayor", "Presupuesto", "Movimientos de caja", "Saldos", "Facturas pendientes", "Pronóstico de caja", "Prueba del pronóstico", "Estado de resultados", "Escenario del puente", "Causa del puente", "_Medidas"]
+
+annotation PBI_ProTooling = ["DevMode","CalcGroup","TMDLView_Desktop"]
+
+ref table _Medidas
+ref table Calendario
+ref table Cuenta
+ref table Área
+ref table Producto
+ref table Cliente
+ref table 'Libro mayor'
+ref table Presupuesto
+ref table 'Movimientos de caja'
+ref table Saldos
+ref table 'Facturas pendientes'
+ref table 'Pronóstico de caja'
+ref table 'Prueba del pronóstico'
+ref table 'Estado de resultados'
+ref table 'Escenario del puente'
+ref table 'Causa del puente'
+ref table 'Vista de tiempo'
+ref table 'Cambio en ventas'
+ref table 'Cambio en margen'
+ref table 'Cambio en días de cobro'
+ref table 'Caja mínima'
+
+ref cultureInfo en-US
+

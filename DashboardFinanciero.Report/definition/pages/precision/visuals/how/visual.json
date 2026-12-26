@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "how",
+  "position": {
+    "x": 616,
+    "y": 86,
+    "z": 700,
+    "height": 66,
+    "width": 648,
+    "tabOrder": 700
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "La prueba: el modelo se ejecuta en fechas pasadas, solo con lo que se sabía entonces, y se compara con lo que pasó. La regla simple: año pasado más crecimiento en ingresos, y sin cambios en caja.",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#5B6673"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

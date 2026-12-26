@@ -1,0 +1,50 @@
+/// Clientes y sus plazos de pago.
+table Cliente
+	lineageTag: 61ebf54f-e7f1-5189-be36-126503c98d2d
+
+	column 'ID de cliente'
+		dataType: string
+		isKey
+		lineageTag: af355873-7973-50c1-88eb-eed0fd270600
+		summarizeBy: none
+		sourceColumn: ID de cliente
+
+		annotation SummarizationSetBy = User
+
+	column Cliente
+		dataType: string
+		lineageTag: 3b0f9405-dba5-5a49-b5fa-ba397c3691da
+		summarizeBy: none
+		sourceColumn: Cliente
+
+		annotation SummarizationSetBy = User
+
+	column Segmento
+		dataType: string
+		lineageTag: fdb6eaca-4dfa-55ab-b7bd-eae1ad9eb690
+		summarizeBy: none
+		sourceColumn: Segmento
+
+		annotation SummarizationSetBy = User
+
+	/// Días que tiene el cliente para pagar.
+	column 'Plazo de pago'
+		dataType: int64
+		formatString: 0
+		lineageTag: 03791f05-50ef-5051-aaeb-f7134136cc7b
+		summarizeBy: none
+		sourceColumn: Plazo de pago
+
+		annotation SummarizationSetBy = User
+
+	partition Cliente = m
+		mode: import
+		source =
+				let
+				    Origen = LeerCsv("clientes.csv"),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"ID de cliente", type text}, {"Cliente", type text}, {"Segmento", type text}, {"Plazo de pago", Int64.Type}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

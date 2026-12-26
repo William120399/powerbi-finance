@@ -1,0 +1,52 @@
+relationship cba1ab6e-0429-5a03-b739-93040f997118
+	fromColumn: 'Libro mayor'.Mes
+	toColumn: Calendario.Fecha
+
+relationship 90b388ba-8869-5f84-a470-c6146e568f94
+	fromColumn: 'Libro mayor'.'Código de cuenta'
+	toColumn: Cuenta.'Código de cuenta'
+
+relationship 98e8f10e-cafd-51fe-a9dc-6b490582e300
+	fromColumn: 'Libro mayor'.Área
+	toColumn: Área.Área
+
+relationship 79ac0c83-7583-594b-9591-71cd66fb2eb1
+	fromColumn: 'Libro mayor'.Producto
+	toColumn: Producto.Producto
+
+relationship a63d8105-d43c-59c8-a7d3-c21da65c8952
+	fromColumn: Presupuesto.Mes
+	toColumn: Calendario.Fecha
+
+relationship 189f247d-c14f-5725-a526-2819b2e538f5
+	fromColumn: Presupuesto.'Código de cuenta'
+	toColumn: Cuenta.'Código de cuenta'
+
+relationship 99dc9062-6d99-59af-9782-401214285474
+	fromColumn: Presupuesto.Área
+	toColumn: Área.Área
+
+relationship 417ad349-fbdc-5349-ac0b-8baee7b49265
+	fromColumn: Presupuesto.Producto
+	toColumn: Producto.Producto
+
+relationship 477f24b7-f176-5981-89b1-5fd69f289696
+	fromColumn: 'Movimientos de caja'.Mes
+	toColumn: Calendario.Fecha
+
+relationship 3737ac32-ec65-55b8-abcf-89fc0f6e8455
+	fromColumn: Saldos.Mes
+	toColumn: Calendario.Fecha
+
+relationship 5b76d5ff-383d-577c-84b6-6a8f65ce1ef6
+	fromColumn: 'Pronóstico de caja'.Mes
+	toColumn: Calendario.Fecha
+
+relationship 0e1ad8ec-cefe-5ad5-8072-c825307dc7bb
+	fromColumn: 'Prueba del pronóstico'.Mes
+	toColumn: Calendario.Fecha
+
+relationship 71a03126-a298-54ae-8eb6-2d29503e60f2
+	fromColumn: 'Facturas pendientes'.'ID de cliente'
+	toColumn: Cliente.'ID de cliente'
+

@@ -1,0 +1,17 @@
+Código de cuenta,Cuenta,Rubro
+4100,Venta de café en grano,Ingresos
+4200,Venta de equipos,Ingresos
+4300,Servicio y mantenimiento,Ingresos
+5100,Costo del café en grano,Costo de ventas
+5200,Costo de equipos,Costo de ventas
+5300,Costo del servicio,Costo de ventas
+6100,Nómina,Gastos operativos
+6200,Viajes y comisiones,Gastos operativos
+6300,Publicidad,Gastos operativos
+6400,Fletes y combustible,Gastos operativos
+6500,Software y hosting,Gastos operativos
+6600,Alquiler y servicios,Gastos operativos
+6700,Honorarios profesionales,Gastos operativos
+7100,Depreciación,Depreciación
+7200,Intereses,Intereses
+7300,Impuesto a la renta,Impuesto a la renta

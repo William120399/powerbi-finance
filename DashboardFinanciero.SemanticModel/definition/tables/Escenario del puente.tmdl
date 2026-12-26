@@ -1,0 +1,39 @@
+/// Inicio y fin del puente de EBITDA.
+table 'Escenario del puente'
+	lineageTag: 5d70ee16-d4c1-5466-9c8f-e370d9a3e53d
+
+	column Escenario
+		dataType: string
+		lineageTag: bc4138c4-ea59-57f9-aafe-da5dec40875c
+		summarizeBy: none
+		sourceColumn: Escenario
+		sortByColumn: 'Orden de escenario'
+
+		annotation SummarizationSetBy = User
+
+	column 'Orden de escenario'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 20957751-ae0e-539f-bf16-b51790bc1406
+		summarizeBy: none
+		sourceColumn: Orden de escenario
+
+		annotation SummarizationSetBy = User
+
+	partition 'Escenario del puente' = m
+		mode: import
+		source =
+				let
+				    Origen = #table(
+				        type table [Escenario = text, #"Orden de escenario" = Int64.Type],
+				        {
+				            {"Presup.", 1},
+				            {"Real", 2}
+				        }
+				    )
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+

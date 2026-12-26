@@ -1,0 +1,165 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "resultados",
+  "displayName": "Resultados",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "month",
+      "target": "margin_trend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "month",
+      "target": "ebitda_trend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "view",
+      "target": "margin_trend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "view",
+      "target": "ebitda_trend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "margin_trend",
+      "target": "rail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "margin_trend",
+      "target": "brand",
+      "type": "NoFilter"
+    },
+    {
+      "source": "margin_trend",
+      "target": "page_menu",
+      "type": "NoFilter"
+    },
+    {
+      "source": "margin_trend",
+      "target": "sample_note",
+      "type": "NoFilter"
+    },
+    {
+      "source": "margin_trend",
+      "target": "headline",
+      "type": "NoFilter"
+    },
+    {
+      "source": "margin_trend",
+      "target": "month",
+      "type": "NoFilter"
+    },
+    {
+      "source": "margin_trend",
+      "target": "view",
+      "type": "NoFilter"
+    },
+    {
+      "source": "margin_trend",
+      "target": "statement",
+      "type": "NoFilter"
+    },
+    {
+      "source": "margin_trend",
+      "target": "ebitda_trend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ebitda_trend",
+      "target": "rail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ebitda_trend",
+      "target": "brand",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ebitda_trend",
+      "target": "page_menu",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ebitda_trend",
+      "target": "sample_note",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ebitda_trend",
+      "target": "headline",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ebitda_trend",
+      "target": "month",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ebitda_trend",
+      "target": "view",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ebitda_trend",
+      "target": "statement",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ebitda_trend",
+      "target": "margin_trend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "statement",
+      "target": "rail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "statement",
+      "target": "brand",
+      "type": "NoFilter"
+    },
+    {
+      "source": "statement",
+      "target": "page_menu",
+      "type": "NoFilter"
+    },
+    {
+      "source": "statement",
+      "target": "sample_note",
+      "type": "NoFilter"
+    },
+    {
+      "source": "statement",
+      "target": "headline",
+      "type": "NoFilter"
+    },
+    {
+      "source": "statement",
+      "target": "month",
+      "type": "NoFilter"
+    },
+    {
+      "source": "statement",
+      "target": "view",
+      "type": "NoFilter"
+    },
+    {
+      "source": "statement",
+      "target": "margin_trend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "statement",
+      "target": "ebitda_trend",
+      "type": "NoFilter"
+    }
+  ]
+}

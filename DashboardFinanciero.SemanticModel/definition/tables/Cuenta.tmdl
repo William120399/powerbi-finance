@@ -1,0 +1,40 @@
+/// Plan de cuentas, agrupado en los rubros del estado de resultados.
+table Cuenta
+	lineageTag: dda6ff63-2a20-56a1-acde-c203a8de5854
+
+	column 'Código de cuenta'
+		dataType: string
+		isKey
+		lineageTag: 6c93a5d0-1037-5862-bca4-9c4d0d2a4368
+		summarizeBy: none
+		sourceColumn: Código de cuenta
+
+		annotation SummarizationSetBy = User
+
+	column Cuenta
+		dataType: string
+		lineageTag: 3a44b1bb-4e54-5c1a-ab5b-7bf10b3fa5c2
+		summarizeBy: none
+		sourceColumn: Cuenta
+
+		annotation SummarizationSetBy = User
+
+	column Rubro
+		dataType: string
+		lineageTag: 116e01fc-9aeb-579e-a2b6-bba6fddd2680
+		summarizeBy: none
+		sourceColumn: Rubro
+
+		annotation SummarizationSetBy = User
+
+	partition Cuenta = m
+		mode: import
+		source =
+				let
+				    Origen = LeerCsv("cuentas.csv"),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"Código de cuenta", type text}, {"Cuenta", type text}, {"Rubro", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

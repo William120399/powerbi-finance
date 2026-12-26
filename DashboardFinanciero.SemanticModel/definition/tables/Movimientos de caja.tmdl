@@ -1,0 +1,78 @@
+/// Dinero que entra (positivo) y sale (negativo) por mes y tipo.
+table 'Movimientos de caja'
+	lineageTag: b66eb8ea-5155-5f93-b3c2-de40777f17fe
+
+	column Mes
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 3d0ec93b-9b4b-59f9-9534-5d66f0edfff6
+		summarizeBy: none
+		sourceColumn: Mes
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Flujo de caja'
+		dataType: string
+		lineageTag: e6823885-bacf-5e3b-8c25-2a72d1f42e32
+		summarizeBy: none
+		sourceColumn: Flujo de caja
+		sortByColumn: 'Orden de flujo'
+
+		annotation SummarizationSetBy = User
+
+	column Importe
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 3b720dae-17af-57cd-8a76-d040f09fe54e
+		summarizeBy: none
+		sourceColumn: Importe
+
+		annotation SummarizationSetBy = User
+
+	column 'Orden de flujo'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 18ac0c52-17c1-5f46-8cd6-b3c74b930938
+		summarizeBy: none
+		sourceColumn: Orden de flujo
+
+		annotation SummarizationSetBy = User
+
+	column 'Paso de caja'
+		dataType: string
+		lineageTag: 9b9d5317-b3ed-5d0e-94d1-46dfc3325723
+		summarizeBy: none
+		sourceColumn: Paso de caja
+		sortByColumn: 'Orden de paso'
+
+		annotation SummarizationSetBy = User
+
+	column 'Orden de paso'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 855c2d59-8184-5dbc-bd5e-e67eb74553dc
+		summarizeBy: none
+		sourceColumn: Orden de paso
+
+		annotation SummarizationSetBy = User
+
+	partition 'Movimientos de caja' = m
+		mode: import
+		source =
+				let
+				    Origen = LeerCsv("movimientos_caja.csv"),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"Mes", type date}, {"Flujo de caja", type text}, {"Importe", Int64.Type}}, "en-US"),
+				    ConOrden = Table.AddColumn(Tipos, "Orden de flujo", each List.PositionOf({"Saldo inicial", "Cobros", "Proveedores", "Gastos operativos", "Impuestos", "Servicio de deuda", "Inversión"}, [Flujo de caja]), Int64.Type),
+				    ConPaso = Table.AddColumn(ConOrden, "Paso de caja", each if List.Contains({"Cobros", "Proveedores", "Gastos operativos"}, [Flujo de caja]) then "Operaciones" else [Flujo de caja], type text),
+				    Resultado = Table.AddColumn(ConPaso, "Orden de paso", each List.PositionOf({"Saldo inicial", "Operaciones", "Impuestos", "Servicio de deuda", "Inversión"}, [Paso de caja]), Int64.Type)
+				in
+				    Resultado
+
+	annotation PBI_ResultType = Table
+

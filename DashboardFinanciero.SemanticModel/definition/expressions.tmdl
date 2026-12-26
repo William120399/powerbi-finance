@@ -1,0 +1,19 @@
+/// Carpeta con los archivos CSV: una dirección web o una ruta local, terminada en barra.
+expression CarpetaDatos = "https://raw.githubusercontent.com/William120399/powerbi-finance/main/data/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 451827a0-0ccb-578a-be5d-b69c376f2498
+
+	annotation PBI_ResultType = Text
+
+/// Lee un archivo CSV de CarpetaDatos y usa la primera fila como títulos.
+expression LeerCsv =
+		(nombre as text) as table =>
+		    let
+		        Archivo = if Text.StartsWith(CarpetaDatos, "http") then Web.Contents(CarpetaDatos, [RelativePath = nombre]) else File.Contents(CarpetaDatos & nombre),
+		        Leido = Csv.Document(Archivo, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		        ConTitulos = Table.PromoteHeaders(Leido, [PromoteAllScalars = true])
+		    in
+		        ConTitulos
+	lineageTag: 690b32e1-6fb4-5180-82cd-140c638b157f
+
+	annotation PBI_ResultType = Function
+

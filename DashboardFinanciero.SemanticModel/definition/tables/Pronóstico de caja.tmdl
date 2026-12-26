@@ -1,0 +1,177 @@
+/// Próximos 12 meses, escritos por pronostico/pronostico.py.
+table 'Pronóstico de caja'
+	lineageTag: bb76088a-4107-5467-a796-fe0fc03ba0ad
+
+	column Mes
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: a4b72c0e-b6cd-5771-bd54-051cb125358e
+		summarizeBy: none
+		sourceColumn: Mes
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Ingresos
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: a78e0fd9-c776-5691-907c-f0c87e246b1c
+		summarizeBy: none
+		sourceColumn: Ingresos
+
+		annotation SummarizationSetBy = User
+
+	column 'Costo de ventas'
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 6a01476d-2e22-5649-bb41-5301c6c4f3a3
+		summarizeBy: none
+		sourceColumn: Costo de ventas
+
+		annotation SummarizationSetBy = User
+
+	column 'Gastos operativos'
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 40e5d917-57c9-5fbc-b97e-9dd9a1824a9c
+		summarizeBy: none
+		sourceColumn: Gastos operativos
+
+		annotation SummarizationSetBy = User
+
+	column Cobros
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: ff434c7d-be94-5033-aa72-d380d324c608
+		summarizeBy: none
+		sourceColumn: Cobros
+
+		annotation SummarizationSetBy = User
+
+	column Proveedores
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: e01bd42a-6164-5040-94de-b6a931247e6b
+		summarizeBy: none
+		sourceColumn: Proveedores
+
+		annotation SummarizationSetBy = User
+
+	column Impuestos
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: bb25dd72-df25-5c03-b033-b8704b512260
+		summarizeBy: none
+		sourceColumn: Impuestos
+
+		annotation SummarizationSetBy = User
+
+	column 'Servicio de deuda'
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 7982a0e7-51eb-5dd0-a4e6-8e3818517381
+		summarizeBy: none
+		sourceColumn: Servicio de deuda
+
+		annotation SummarizationSetBy = User
+
+	column Inversión
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: dcb22e59-83a1-5441-97c0-ff93f15d520c
+		summarizeBy: none
+		sourceColumn: Inversión
+
+		annotation SummarizationSetBy = User
+
+	column 'Cuentas por cobrar'
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 6c28159f-6634-5f1d-881c-3fdc0c7149dd
+		summarizeBy: none
+		sourceColumn: Cuentas por cobrar
+
+		annotation SummarizationSetBy = User
+
+	column 'Cuentas por pagar'
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 2ae84a26-652a-54ee-9a33-78f4bec48534
+		summarizeBy: none
+		sourceColumn: Cuentas por pagar
+
+		annotation SummarizationSetBy = User
+
+	column Inventario
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 8ced487c-4fab-516d-8b3b-cb26c7e93bbd
+		summarizeBy: none
+		sourceColumn: Inventario
+
+		annotation SummarizationSetBy = User
+
+	column Compras
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 5814089a-b25d-522b-9367-fbd237ec0bb0
+		summarizeBy: none
+		sourceColumn: Compras
+
+		annotation SummarizationSetBy = User
+
+	column 'Caja final'
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 6d6d38d3-9b34-56f1-b839-82c68f689c68
+		summarizeBy: none
+		sourceColumn: Caja final
+
+		annotation SummarizationSetBy = User
+
+	column 'Caja límite inferior'
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 35b4fbeb-008b-5a57-a37e-a13bd13e0942
+		summarizeBy: none
+		sourceColumn: Caja límite inferior
+
+		annotation SummarizationSetBy = User
+
+	column 'Caja límite superior'
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 73c649df-f9dd-5a0a-9966-799a1148ab4c
+		summarizeBy: none
+		sourceColumn: Caja límite superior
+
+		annotation SummarizationSetBy = User
+
+	partition 'Pronóstico de caja' = m
+		mode: import
+		source =
+				let
+				    Origen = LeerCsv("pronostico.csv"),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"Mes", type date}, {"Ingresos", Int64.Type}, {"Costo de ventas", Int64.Type}, {"Gastos operativos", Int64.Type}, {"Cobros", Int64.Type}, {"Proveedores", Int64.Type}, {"Impuestos", Int64.Type}, {"Servicio de deuda", Int64.Type}, {"Inversión", Int64.Type}, {"Cuentas por cobrar", Int64.Type}, {"Cuentas por pagar", Int64.Type}, {"Inventario", Int64.Type}, {"Compras", Int64.Type}, {"Caja final", Int64.Type}, {"Caja límite inferior", Int64.Type}, {"Caja límite superior", Int64.Type}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

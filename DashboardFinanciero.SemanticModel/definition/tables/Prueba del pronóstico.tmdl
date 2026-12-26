@@ -1,0 +1,85 @@
+/// Pronósticos pasados junto a lo que pasó de verdad, escritos por pronostico/pronostico.py.
+table 'Prueba del pronóstico'
+	lineageTag: fa7ef99e-b47f-5d9a-861c-7100b5b93de7
+
+	column 'Fecha del pronóstico'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: fea598a5-649f-5875-9e8b-ddd0e0389036
+		summarizeBy: none
+		sourceColumn: Fecha del pronóstico
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Mes
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 285ed279-51f1-5d92-9c6c-b600f1a20e8e
+		summarizeBy: none
+		sourceColumn: Mes
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Meses de anticipación'
+		dataType: int64
+		formatString: 0
+		lineageTag: 62016e0a-8f7a-5bcd-8ed3-54387c69088b
+		summarizeBy: none
+		sourceColumn: Meses de anticipación
+
+		annotation SummarizationSetBy = User
+
+	column Concepto
+		dataType: string
+		lineageTag: 7e3ba1df-66dd-5bfa-b615-a2af2582dcec
+		summarizeBy: none
+		sourceColumn: Concepto
+
+		annotation SummarizationSetBy = User
+
+	column Modelo
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 77a63140-b9be-5695-9525-2f1b44a2b579
+		summarizeBy: none
+		sourceColumn: Modelo
+
+		annotation SummarizationSetBy = User
+
+	column 'Regla simple'
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: b39e147b-4551-57d1-92c9-426c67043834
+		summarizeBy: none
+		sourceColumn: Regla simple
+
+		annotation SummarizationSetBy = User
+
+	column Real
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: e307666a-c3f3-51e1-b20b-bbe59cc45440
+		summarizeBy: none
+		sourceColumn: Real
+
+		annotation SummarizationSetBy = User
+
+	partition 'Prueba del pronóstico' = m
+		mode: import
+		source =
+				let
+				    Origen = LeerCsv("prueba_pronostico.csv"),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"Fecha del pronóstico", type date}, {"Mes", type date}, {"Meses de anticipación", Int64.Type}, {"Concepto", type text}, {"Modelo", Int64.Type}, {"Regla simple", Int64.Type}, {"Real", Int64.Type}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

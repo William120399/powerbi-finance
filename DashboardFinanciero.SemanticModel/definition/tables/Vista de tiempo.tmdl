@@ -1,0 +1,32 @@
+/// Cambia todas las medidas entre el mes elegido, el acumulado del año y los últimos 12 meses.
+table 'Vista de tiempo'
+	lineageTag: 2fbe8de0-bc59-514a-8a0a-2c48e9343f34
+
+	calculationGroup
+		precedence: 10
+
+		calculationItem Mes = SELECTEDMEASURE()
+
+		calculationItem 'Acumulado del año' = CALCULATE(SELECTEDMEASURE(), DATESYTD(Calendario[Fecha]))
+
+		calculationItem 'Últimos 12 meses' = CALCULATE(SELECTEDMEASURE(), DATESINPERIOD(Calendario[Fecha], MAX(Calendario[Fecha]), -12, MONTH))
+
+	column Vista
+		dataType: string
+		lineageTag: 91520794-4957-5568-96da-d1378a04f848
+		summarizeBy: none
+		sourceColumn: Name
+		sortByColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordinal
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 93abd985-51a1-589b-aee6-7957acde05d4
+		summarizeBy: none
+		sourceColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+

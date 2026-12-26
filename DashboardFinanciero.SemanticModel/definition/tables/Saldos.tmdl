@@ -1,0 +1,57 @@
+/// Saldos de capital de trabajo al cierre de cada mes.
+table Saldos
+	lineageTag: e8d02c0b-238c-527e-a98f-b1fc50f40ab1
+
+	column Mes
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 2a872c54-2bea-5bbb-b8ef-a9c4b371e87a
+		summarizeBy: none
+		sourceColumn: Mes
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Cuentas por cobrar'
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: af85c53e-af0c-5425-b653-4adc712eca68
+		summarizeBy: none
+		sourceColumn: Cuentas por cobrar
+
+		annotation SummarizationSetBy = User
+
+	column 'Cuentas por pagar'
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: fa24ead8-d6b9-5de4-9794-e5e332677edd
+		summarizeBy: none
+		sourceColumn: Cuentas por pagar
+
+		annotation SummarizationSetBy = User
+
+	column Inventario
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: cea2defe-593e-57f8-bc41-c2b303e46478
+		summarizeBy: none
+		sourceColumn: Inventario
+
+		annotation SummarizationSetBy = User
+
+	partition Saldos = m
+		mode: import
+		source =
+				let
+				    Origen = LeerCsv("saldos.csv"),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"Mes", type date}, {"Cuentas por cobrar", Int64.Type}, {"Cuentas por pagar", Int64.Type}, {"Inventario", Int64.Type}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

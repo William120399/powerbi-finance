@@ -1,0 +1,120 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "pronostico_caja",
+  "displayName": "Pronóstico de caja",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "cash_line",
+      "target": "rail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cash_line",
+      "target": "brand",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cash_line",
+      "target": "page_menu",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cash_line",
+      "target": "sample_note",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cash_line",
+      "target": "headline",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cash_line",
+      "target": "kpi_values",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cash_line",
+      "target": "control_ventas",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cash_line",
+      "target": "control_margen",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cash_line",
+      "target": "control_dias_cobro",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cash_line",
+      "target": "control_caja_minima",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cash_line",
+      "target": "cash_bridge",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cash_bridge",
+      "target": "rail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cash_bridge",
+      "target": "brand",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cash_bridge",
+      "target": "page_menu",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cash_bridge",
+      "target": "sample_note",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cash_bridge",
+      "target": "headline",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cash_bridge",
+      "target": "kpi_values",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cash_bridge",
+      "target": "cash_line",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cash_bridge",
+      "target": "control_ventas",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cash_bridge",
+      "target": "control_margen",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cash_bridge",
+      "target": "control_dias_cobro",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cash_bridge",
+      "target": "control_caja_minima",
+      "type": "NoFilter"
+    }
+  ]
+}

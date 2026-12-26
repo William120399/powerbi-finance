@@ -1,0 +1,105 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "precision",
+  "displayName": "Precisión",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "ahead",
+      "target": "miss",
+      "type": "NoFilter"
+    },
+    {
+      "source": "miss",
+      "target": "rail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "miss",
+      "target": "brand",
+      "type": "NoFilter"
+    },
+    {
+      "source": "miss",
+      "target": "page_menu",
+      "type": "NoFilter"
+    },
+    {
+      "source": "miss",
+      "target": "sample_note",
+      "type": "NoFilter"
+    },
+    {
+      "source": "miss",
+      "target": "headline",
+      "type": "NoFilter"
+    },
+    {
+      "source": "miss",
+      "target": "what",
+      "type": "NoFilter"
+    },
+    {
+      "source": "miss",
+      "target": "ahead",
+      "type": "NoFilter"
+    },
+    {
+      "source": "miss",
+      "target": "how",
+      "type": "NoFilter"
+    },
+    {
+      "source": "miss",
+      "target": "fit",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fit",
+      "target": "rail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fit",
+      "target": "brand",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fit",
+      "target": "page_menu",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fit",
+      "target": "sample_note",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fit",
+      "target": "headline",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fit",
+      "target": "what",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fit",
+      "target": "ahead",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fit",
+      "target": "how",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fit",
+      "target": "miss",
+      "type": "NoFilter"
+    }
+  ]
+}

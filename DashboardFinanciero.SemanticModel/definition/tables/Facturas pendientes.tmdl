@@ -1,0 +1,105 @@
+/// Facturas de clientes sin pagar en la fecha de cierre.
+table 'Facturas pendientes'
+	lineageTag: 75cd91cc-32b0-5d9e-a383-729b77c0a240
+
+	column Factura
+		dataType: string
+		isKey
+		lineageTag: ce564b3d-220c-5ab6-a7ad-578b83987576
+		summarizeBy: none
+		sourceColumn: Factura
+
+		annotation SummarizationSetBy = User
+
+	column 'ID de cliente'
+		dataType: string
+		isHidden
+		lineageTag: aaeea545-a081-54b9-96d7-0d05a5663194
+		summarizeBy: none
+		sourceColumn: ID de cliente
+
+		annotation SummarizationSetBy = User
+
+	column 'Fecha de factura'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 4c902376-8d76-5aa2-8b43-37746a533881
+		summarizeBy: none
+		sourceColumn: Fecha de factura
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Fecha de vencimiento'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 8ea4f195-787f-5321-bf1c-588af53cf59c
+		summarizeBy: none
+		sourceColumn: Fecha de vencimiento
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Importe pendiente'
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: b7733097-78fb-5924-9880-6e0a5c192177
+		summarizeBy: none
+		sourceColumn: Importe pendiente
+
+		annotation SummarizationSetBy = User
+
+	/// Días transcurridos desde el vencimiento en la fecha de cierre. Cero o menos significa que aún no vence.
+	column 'Días de atraso' = DATEDIFF('Facturas pendientes'[Fecha de vencimiento], EOMONTH(MAX('Libro mayor'[Mes]), 0), DAY)
+		dataType: int64
+		formatString: 0
+		lineageTag: 449611b0-f7c1-5c65-a343-7a061c743920
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column Antigüedad =
+			SWITCH(
+			    TRUE(),
+			    'Facturas pendientes'[Días de atraso] <= 0, "Por vencer",
+			    'Facturas pendientes'[Días de atraso] <= 30, "1-30 días",
+			    'Facturas pendientes'[Días de atraso] <= 60, "31-60 días",
+			    "Más de 60 días"
+			)
+		dataType: string
+		lineageTag: 7ee0851c-e543-5c37-92f9-62eef76c4052
+		summarizeBy: none
+		sortByColumn: 'Orden de antigüedad'
+
+		annotation SummarizationSetBy = User
+
+	column 'Orden de antigüedad' =
+			SWITCH(
+			    TRUE(),
+			    'Facturas pendientes'[Días de atraso] <= 0, 1,
+			    'Facturas pendientes'[Días de atraso] <= 30, 2,
+			    'Facturas pendientes'[Días de atraso] <= 60, 3,
+			    4
+			)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 301f663a-f74d-5dec-aa88-0d8643bb8891
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	partition 'Facturas pendientes' = m
+		mode: import
+		source =
+				let
+				    Origen = LeerCsv("facturas_pendientes.csv"),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"Factura", type text}, {"ID de cliente", type text}, {"Fecha de factura", type date}, {"Fecha de vencimiento", type date}, {"Importe pendiente", Int64.Type}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,66 @@
+/// Libro mayor, una fila por mes, cuenta, área y producto. Los importes son positivos.
+table 'Libro mayor'
+	lineageTag: da6f72b5-95c3-54f7-9285-a58df307f679
+
+	column Mes
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: e39d79e4-54c0-51e7-9abc-748f066b29eb
+		summarizeBy: none
+		sourceColumn: Mes
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Código de cuenta'
+		dataType: string
+		isHidden
+		lineageTag: dd8cfdd9-8faa-5f82-9354-5e68471642f4
+		summarizeBy: none
+		sourceColumn: Código de cuenta
+
+		annotation SummarizationSetBy = User
+
+	column Área
+		dataType: string
+		isHidden
+		lineageTag: b6794610-0f6e-5154-a4c0-620ff168a83d
+		summarizeBy: none
+		sourceColumn: Área
+
+		annotation SummarizationSetBy = User
+
+	column Producto
+		dataType: string
+		isHidden
+		lineageTag: 7adcfafc-1621-5b9d-a13f-18e4a311852d
+		summarizeBy: none
+		sourceColumn: Producto
+
+		annotation SummarizationSetBy = User
+
+	column Importe
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 915a3bfa-c4ab-5207-889e-7192992a3963
+		summarizeBy: none
+		sourceColumn: Importe
+
+		annotation SummarizationSetBy = User
+
+	partition 'Libro mayor' = m
+		mode: import
+		source =
+				let
+				    Origen = LeerCsv("libro_mayor.csv"),
+				    Tipos = Table.TransformColumnTypes(Origen, {{"Mes", type date}, {"Código de cuenta", type text}, {"Área", type text}, {"Producto", type text}, {"Importe", Int64.Type}}, "en-US"),
+				    ConArea = Table.ReplaceValue(Tipos, "", "Toda la empresa", Replacer.ReplaceValue, {"Área"}),
+				    Resultado = Table.ReplaceValue(ConArea, "", "Sin producto", Replacer.ReplaceValue, {"Producto"})
+				in
+				    Resultado
+
+	annotation PBI_ResultType = Table
+

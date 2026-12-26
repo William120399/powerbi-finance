@@ -1,0 +1,26 @@
+/// Control de escenario: margen bruto por encima o por debajo del pronóstico, en puntos.
+table 'Cambio en margen'
+	lineageTag: 5b5552d7-125f-547c-9c4d-d18033a476b7
+
+	/// Cambio en margen bruto elegido, en puntos.
+	measure 'Cambio en margen elegido' = SELECTEDVALUE('Cambio en margen'[Cambio en margen], 0)
+		formatString: 0.0" pts"
+		lineageTag: 42903cbe-37ce-5716-8040-1d6148be4255
+
+	column 'Cambio en margen'
+		formatString: 0.0" pts"
+		lineageTag: ec9c7042-108e-5419-84a2-ce1cba6fee53
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Cambio en margen' = calculated
+		mode: import
+		source = GENERATESERIES(-5, 5, 0.5)
+

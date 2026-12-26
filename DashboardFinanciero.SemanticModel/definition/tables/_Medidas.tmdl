@@ -1,0 +1,825 @@
+/// Todas las medidas del informe, agrupadas en carpetas.
+table _Medidas
+	lineageTag: 6f8fe46e-56d5-5f5a-9643-eb5081f436ec
+
+	/// Suma de los importes del libro mayor. De aquí salen todas las medidas reales.
+	measure 'Importe real' = SUM('Libro mayor'[Importe])
+		formatString: \$#,##0
+		isHidden
+		displayFolder: Estado de resultados
+		lineageTag: c5037f43-74ab-585e-8fe9-77ea1e64aa83
+
+	/// Suma de los importes del presupuesto. De aquí salen todas las medidas de presupuesto.
+	measure 'Importe presupuestado' = SUM('Presupuesto'[Importe])
+		formatString: \$#,##0
+		isHidden
+		displayFolder: Estado de resultados
+		lineageTag: ac23178b-eea4-5538-b48b-411c032b5441
+
+	/// Ventas del período. Importe real.
+	measure Ingresos = CALCULATE([Importe real], Cuenta[Rubro] = "Ingresos")
+		displayFolder: Estado de resultados
+		lineageTag: 9fe52f32-2728-57dc-b99a-48e7f1c23522
+
+		formatStringDefinition = IF(ABS(SELECTEDMEASURE()) >= 1000000, "$0,,.00M", "$#,##0,.K")
+
+	/// Costo directo real de los bienes y servicios vendidos.
+	measure 'Costo de ventas' = CALCULATE([Importe real], Cuenta[Rubro] = "Costo de ventas")
+		displayFolder: Estado de resultados
+		lineageTag: 139e0855-f261-5262-9d3c-6140351174d1
+
+		formatStringDefinition = IF(ABS(SELECTEDMEASURE()) >= 1000000, "$0,,.00M", "$#,##0,.K")
+
+	/// Ingresos menos costo de ventas. Importe real.
+	measure 'Utilidad bruta' = [Ingresos] - [Costo de ventas]
+		displayFolder: Estado de resultados
+		lineageTag: da76403f-e2dc-5f7d-b5d4-ddd8d68e379a
+
+		formatStringDefinition = IF(ABS(SELECTEDMEASURE()) >= 1000000, "$0,,.00M", "$#,##0,.K")
+
+	/// Utilidad bruta como parte de los ingresos. Valor real.
+	measure 'Margen bruto' = DIVIDE([Utilidad bruta], [Ingresos])
+		formatString: 0.0%
+		displayFolder: Estado de resultados
+		lineageTag: d3a338b1-0268-50c5-86d6-f38d02745e98
+
+	/// Nómina, fletes, software, alquiler y otros gastos corrientes. Importe real.
+	measure 'Gastos operativos' = CALCULATE([Importe real], Cuenta[Rubro] = "Gastos operativos")
+		displayFolder: Estado de resultados
+		lineageTag: 5bd83b07-40f4-5a11-aaad-8c71fdb4ccd8
+
+		formatStringDefinition = IF(ABS(SELECTEDMEASURE()) >= 1000000, "$0,,.00M", "$#,##0,.K")
+
+	/// Utilidad antes de intereses, impuestos y depreciación. Importe real.
+	measure EBITDA = [Utilidad bruta] - [Gastos operativos]
+		displayFolder: Estado de resultados
+		lineageTag: 91e55036-54f9-5d1a-b9e7-2ab6d5a088a0
+
+		formatStringDefinition = IF(ABS(SELECTEDMEASURE()) >= 1000000, "$0,,.00M", "$#,##0,.K")
+
+	/// EBITDA real como parte de los ingresos.
+	measure 'Margen EBITDA' = DIVIDE([EBITDA], [Ingresos])
+		formatString: 0.0%
+		displayFolder: Estado de resultados
+		lineageTag: dbde8bfb-21ea-5628-94b5-3e3103445943
+
+	/// Utilidad después de depreciación, intereses e impuestos. Importe real.
+	measure 'Utilidad neta' =
+			[EBITDA]
+			    - CALCULATE([Importe real], Cuenta[Rubro] = "Depreciación")
+			    - CALCULATE([Importe real], Cuenta[Rubro] = "Intereses")
+			    - CALCULATE([Importe real], Cuenta[Rubro] = "Impuesto a la renta")
+		displayFolder: Estado de resultados
+		lineageTag: fb2eb751-c5e8-500b-a21b-035b6575e989
+
+		formatStringDefinition = IF(ABS(SELECTEDMEASURE()) >= 1000000, "$0,,.00M", "$#,##0,.K")
+
+	/// Ventas del período. Importe presupuestado.
+	measure 'Ingresos presupuesto' = CALCULATE([Importe presupuestado], Cuenta[Rubro] = "Ingresos")
+		displayFolder: Estado de resultados
+		lineageTag: cc8013c0-9dd1-5a69-82d8-d4e48379c595
+
+		formatStringDefinition = IF(ABS(SELECTEDMEASURE()) >= 1000000, "$0,,.00M", "$#,##0,.K")
+
+	/// Costo directo presupuestado de los bienes y servicios vendidos.
+	measure 'Costo de ventas presupuesto' = CALCULATE([Importe presupuestado], Cuenta[Rubro] = "Costo de ventas")
+		displayFolder: Estado de resultados
+		lineageTag: 5b0a2224-2e9a-58a7-bf0e-d4e7a5011bf9
+
+		formatStringDefinition = IF(ABS(SELECTEDMEASURE()) >= 1000000, "$0,,.00M", "$#,##0,.K")
+
+	/// Ingresos menos costo de ventas. Importe presupuestado.
+	measure 'Utilidad bruta presupuesto' = [Ingresos presupuesto] - [Costo de ventas presupuesto]
+		displayFolder: Estado de resultados
+		lineageTag: 448d36b3-69b8-5608-a47b-2a1844358333
+
+		formatStringDefinition = IF(ABS(SELECTEDMEASURE()) >= 1000000, "$0,,.00M", "$#,##0,.K")
+
+	/// Utilidad bruta como parte de los ingresos. Valor presupuestado.
+	measure 'Margen bruto presupuesto' = DIVIDE([Utilidad bruta presupuesto], [Ingresos presupuesto])
+		formatString: 0.0%
+		displayFolder: Estado de resultados
+		lineageTag: 3e0dda97-3463-5652-9718-d62ab3440434
+
+	/// Nómina, fletes, software, alquiler y otros gastos corrientes. Importe presupuestado.
+	measure 'Gastos operativos presupuesto' = CALCULATE([Importe presupuestado], Cuenta[Rubro] = "Gastos operativos")
+		displayFolder: Estado de resultados
+		lineageTag: 76d1d246-1c0c-5b72-a8ee-dcae5d9ce006
+
+		formatStringDefinition = IF(ABS(SELECTEDMEASURE()) >= 1000000, "$0,,.00M", "$#,##0,.K")
+
+	/// Utilidad antes de intereses, impuestos y depreciación. Importe presupuestado.
+	measure 'EBITDA presupuesto' = [Utilidad bruta presupuesto] - [Gastos operativos presupuesto]
+		displayFolder: Estado de resultados
+		lineageTag: d398da1f-2708-5fd6-a1d0-6f8d777e0c8b
+
+		formatStringDefinition = IF(ABS(SELECTEDMEASURE()) >= 1000000, "$0,,.00M", "$#,##0,.K")
+
+	/// EBITDA presupuestado como parte de los ingresos.
+	measure 'Margen EBITDA presupuesto' = DIVIDE([EBITDA presupuesto], [Ingresos presupuesto])
+		formatString: 0.0%
+		displayFolder: Estado de resultados
+		lineageTag: b2ffc498-2639-5efd-a3e2-1dd0f7b7859c
+
+	/// Utilidad después de depreciación, intereses e impuestos. Importe presupuestado.
+	measure 'Utilidad neta presupuesto' =
+			[EBITDA presupuesto]
+			    - CALCULATE([Importe presupuestado], Cuenta[Rubro] = "Depreciación")
+			    - CALCULATE([Importe presupuestado], Cuenta[Rubro] = "Intereses")
+			    - CALCULATE([Importe presupuestado], Cuenta[Rubro] = "Impuesto a la renta")
+		displayFolder: Estado de resultados
+		lineageTag: 45344457-433d-5cce-a174-0830fd0fbe46
+
+		formatStringDefinition = IF(ABS(SELECTEDMEASURE()) >= 1000000, "$0,,.00M", "$#,##0,.K")
+
+	/// Ingresos por encima (+) o por debajo (-) del presupuesto.
+	measure 'Ingresos vs presupuesto' = [Ingresos] - [Ingresos presupuesto]
+		formatString: +#,##0;-#,##0;0
+		displayFolder: Comparaciones
+		lineageTag: f9a004e8-4bb1-5017-8945-a05d76b76892
+
+	/// Ingresos: variación como parte del presupuesto.
+	measure 'Ingresos vs presupuesto %' = DIVIDE([Ingresos vs presupuesto], ABS([Ingresos presupuesto]))
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Comparaciones
+		lineageTag: 75ebd6a3-e232-5e33-bfe1-04e80acc252e
+
+	/// EBITDA por encima (+) o por debajo (-) del presupuesto.
+	measure 'EBITDA vs presupuesto' = [EBITDA] - [EBITDA presupuesto]
+		formatString: +#,##0;-#,##0;0
+		displayFolder: Comparaciones
+		lineageTag: 0f22604e-c092-5b86-84d3-d5086af63f5f
+
+	/// EBITDA: variación como parte del presupuesto.
+	measure 'EBITDA vs presupuesto %' = DIVIDE([EBITDA vs presupuesto], ABS([EBITDA presupuesto]))
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Comparaciones
+		lineageTag: da8a0c64-94bc-5a55-ab26-656e3fdc6ea1
+
+	/// Utilidad neta por encima (+) o por debajo (-) del presupuesto.
+	measure 'Utilidad neta vs presupuesto' = [Utilidad neta] - [Utilidad neta presupuesto]
+		formatString: +#,##0;-#,##0;0
+		displayFolder: Comparaciones
+		lineageTag: 901cc80d-0758-5c09-bdc2-51b6df6a96aa
+
+	/// Utilidad neta: variación como parte del presupuesto.
+	measure 'Utilidad neta vs presupuesto %' = DIVIDE([Utilidad neta vs presupuesto], ABS([Utilidad neta presupuesto]))
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Comparaciones
+		lineageTag: e1c5a929-1797-5908-9ba5-e361fb3f2408
+
+	/// Gasto por debajo (+) o por encima (-) del presupuesto.
+	measure 'Gastos operativos vs presupuesto' = [Gastos operativos presupuesto] - [Gastos operativos]
+		formatString: +#,##0;-#,##0;0
+		displayFolder: Comparaciones
+		lineageTag: d417b6ef-9737-5a24-9099-d0d0f9bf6b34
+
+	/// Gastos operativos: variación como parte del presupuesto.
+	measure 'Gastos operativos vs presupuesto %' = DIVIDE([Gastos operativos vs presupuesto], ABS([Gastos operativos presupuesto]))
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Comparaciones
+		lineageTag: 1dcb47c7-65b9-5844-a949-0b387bee9770
+
+	/// Margen bruto menos presupuesto, en puntos porcentuales.
+	measure 'Margen bruto vs presupuesto' = ([Margen bruto] - [Margen bruto presupuesto]) * 100
+		formatString: +0.0" pts";-0.0" pts";0.0" pts"
+		displayFolder: Comparaciones
+		lineageTag: 2194efcb-6668-5e24-b593-2851f3c652e4
+
+	/// Ingresos en el mismo período del año anterior.
+	measure 'Ingresos año anterior' = CALCULATE([Ingresos], SAMEPERIODLASTYEAR(Calendario[Fecha]))
+		displayFolder: Comparaciones
+		lineageTag: deaaacf2-7675-5672-84ac-dde30b6148b9
+
+		formatStringDefinition = IF(ABS(SELECTEDMEASURE()) >= 1000000, "$0,,.00M", "$#,##0,.K")
+
+	/// Ingresos: crecimiento frente al mismo período del año anterior.
+	measure 'Ingresos vs año anterior %' = DIVIDE([Ingresos] - [Ingresos año anterior], ABS([Ingresos año anterior]))
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Comparaciones
+		lineageTag: 821d4d43-b111-5b4f-b875-55f4bf95799a
+
+	/// EBITDA en el mismo período del año anterior.
+	measure 'EBITDA año anterior' = CALCULATE([EBITDA], SAMEPERIODLASTYEAR(Calendario[Fecha]))
+		displayFolder: Comparaciones
+		lineageTag: 60701658-878a-5c57-9624-80629f944bc9
+
+		formatStringDefinition = IF(ABS(SELECTEDMEASURE()) >= 1000000, "$0,,.00M", "$#,##0,.K")
+
+	/// EBITDA: crecimiento frente al mismo período del año anterior.
+	measure 'EBITDA vs año anterior %' = DIVIDE([EBITDA] - [EBITDA año anterior], ABS([EBITDA año anterior]))
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Comparaciones
+		lineageTag: b6122d1a-1b9d-55f1-bdd4-b7c2f89b314c
+
+	/// Valor real de la línea del estado de resultados en la fila actual.
+	measure 'Línea real' =
+			VAR NumLinea = SELECTEDVALUE('Estado de resultados'[Orden])
+			RETURN
+			    SWITCH(
+			        NumLinea,
+			        1, [Ingresos],
+			        2, [Costo de ventas],
+			        3, [Utilidad bruta],
+			        4, [Margen bruto],
+			        12, [Gastos operativos],
+			        13, [EBITDA],
+			        14, [Margen EBITDA],
+			        15, CALCULATE([Importe real], Cuenta[Rubro] = "Depreciación"),
+			        16, CALCULATE([Importe real], Cuenta[Rubro] = "Intereses"),
+			        17, CALCULATE([Importe real], Cuenta[Rubro] = "Impuesto a la renta"),
+			        18, [Utilidad neta],
+			        CALCULATE([Importe real], TREATAS(VALUES('Estado de resultados'[Código de cuenta]), Cuenta[Código de cuenta]))
+			    )
+		displayFolder: Página de resultados
+		lineageTag: 327fe119-7316-5775-830b-010a837340ab
+
+		formatStringDefinition = IF(SELECTEDVALUE('Estado de resultados'[Tipo]) = "porcentaje", "0.0%", "#,##0")
+
+	/// Valor presupuestado de la línea en la fila actual.
+	measure 'Línea presupuesto' =
+			VAR NumLinea = SELECTEDVALUE('Estado de resultados'[Orden])
+			RETURN
+			    SWITCH(
+			        NumLinea,
+			        1, [Ingresos presupuesto],
+			        2, [Costo de ventas presupuesto],
+			        3, [Utilidad bruta presupuesto],
+			        4, [Margen bruto presupuesto],
+			        12, [Gastos operativos presupuesto],
+			        13, [EBITDA presupuesto],
+			        14, [Margen EBITDA presupuesto],
+			        15, CALCULATE([Importe presupuestado], Cuenta[Rubro] = "Depreciación"),
+			        16, CALCULATE([Importe presupuestado], Cuenta[Rubro] = "Intereses"),
+			        17, CALCULATE([Importe presupuestado], Cuenta[Rubro] = "Impuesto a la renta"),
+			        18, [Utilidad neta presupuesto],
+			        CALCULATE([Importe presupuestado], TREATAS(VALUES('Estado de resultados'[Código de cuenta]), Cuenta[Código de cuenta]))
+			    )
+		displayFolder: Página de resultados
+		lineageTag: b6f49a97-38fc-52e7-8e8e-6923050adbfc
+
+		formatStringDefinition = IF(SELECTEDVALUE('Estado de resultados'[Tipo]) = "porcentaje", "0.0%", "#,##0")
+
+	/// Valor de la línea un año antes.
+	measure 'Línea año anterior' = CALCULATE([Línea real], SAMEPERIODLASTYEAR(Calendario[Fecha]))
+		displayFolder: Página de resultados
+		lineageTag: 37cfd1df-9767-57f2-9233-a45cad2bf4c2
+
+		formatStringDefinition = IF(SELECTEDVALUE('Estado de resultados'[Tipo]) = "porcentaje", "0.0%", "#,##0")
+
+	/// Diferencia con el presupuesto. Positivo siempre es bueno para la utilidad, tanto en ingresos como en costos.
+	measure 'Línea variación' =
+			VAR Brecha = [Línea real] - [Línea presupuesto]
+			VAR Unidad = IF(SELECTEDVALUE('Estado de resultados'[Tipo]) = "porcentaje", 100, 1)
+			RETURN
+			    Brecha * Unidad * SELECTEDVALUE('Estado de resultados'[Signo])
+		displayFolder: Página de resultados
+		lineageTag: 43e25323-058e-5585-b75d-fd88c103a02e
+
+		formatStringDefinition = IF(SELECTEDVALUE('Estado de resultados'[Tipo]) = "porcentaje", "+0.0"" pts"";-0.0"" pts"";0.0"" pts""", "+#,##0;-#,##0;0")
+
+	/// Diferencia con el presupuesto, como parte del presupuesto.
+	measure 'Línea variación %' =
+			IF(
+			    SELECTEDVALUE('Estado de resultados'[Tipo]) = "importe",
+			    DIVIDE([Línea variación], ABS([Línea presupuesto]))
+			)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Página de resultados
+		lineageTag: 7fe55873-245b-5a23-8a41-3668b6404bad
+
+	/// Fondo que marca las filas de subtotal.
+	measure 'Línea color de fila' = SWITCH(SELECTEDVALUE('Estado de resultados'[Estilo]), "total", "#E8EEF5", "#FFFFFF")
+		isHidden
+		displayFolder: Página de resultados
+		lineageTag: 32510a5a-5221-57c6-bddd-1827cb638e0a
+
+	/// Color del texto según el tipo de fila.
+	measure 'Línea color de texto' = SWITCH(SELECTEDVALUE('Estado de resultados'[Estilo]), "ratio", "#5B6673", "#17202B")
+		isHidden
+		displayFolder: Página de resultados
+		lineageTag: 69ce96ef-b133-50b4-a9fe-c013646e219c
+
+	/// Verde cuando la variación ayuda a la utilidad, rojo cuando la reduce.
+	measure 'Línea color de variación' =
+			VAR Brecha = [Línea variación]
+			RETURN
+			    IF(ROUND(Brecha, 4) < 0, "#B5202E", "#1E7B4F")
+		isHidden
+		displayFolder: Página de resultados
+		lineageTag: d4548dfd-6aee-58b2-b901-c0668aa8ba73
+
+	/// Reparte el cambio entre el EBITDA presupuestado y el real en volumen de ventas, margen bruto y gastos. Las partes suman exactamente la diferencia.
+	measure 'Valor del puente' =
+			VAR EsReal = SELECTEDVALUE('Escenario del puente'[Escenario]) = "Real"
+			VAR EfectoVolumen = ([Ingresos] - [Ingresos presupuesto]) * [Margen bruto presupuesto]
+			VAR EfectoMargen = ([Margen bruto] - [Margen bruto presupuesto]) * [Ingresos]
+			VAR GastoTecnologia = IF(EsReal, CALCULATE([Gastos operativos], 'Área'[Área] = "Tecnología"), CALCULATE([Gastos operativos presupuesto], 'Área'[Área] = "Tecnología"))
+			VAR GastoLogistica = IF(EsReal, CALCULATE([Gastos operativos], 'Área'[Área] = "Logística"), CALCULATE([Gastos operativos presupuesto], 'Área'[Área] = "Logística"))
+			VAR GastoTotal = IF(EsReal, [Gastos operativos], [Gastos operativos presupuesto])
+			RETURN
+			    SUMX(
+			        VALUES('Causa del puente'[Causa]),
+			        SWITCH(
+			            'Causa del puente'[Causa],
+			            "Volumen", [Utilidad bruta presupuesto] + IF(EsReal, EfectoVolumen),
+			            "Margen", IF(EsReal, EfectoMargen, 0),
+			            "Tecnología", -GastoTecnologia,
+			            "Logística", -GastoLogistica,
+			            "Otros", -(GastoTotal - GastoTecnologia - GastoLogistica)
+			        )
+			    )
+		displayFolder: Puente de EBITDA
+		lineageTag: facd0563-35d2-5dc0-9f77-4ff30c7f72a3
+
+		formatStringDefinition = "$#,##0,.K"
+
+	/// Dinero en el banco al final del período. Vacío en los meses que aún no cierran.
+	measure 'Saldo de caja' =
+			VAR UltimoDia = MAX(Calendario[Fecha])
+			VAR PrimerDia = MIN(Calendario[Fecha])
+			VAR UltimoReal = CALCULATE(MAX('Movimientos de caja'[Mes]), REMOVEFILTERS(Calendario))
+			RETURN
+			    IF(
+			        PrimerDia <= UltimoReal,
+			        CALCULATE(SUM('Movimientos de caja'[Importe]), REMOVEFILTERS(Calendario), Calendario[Fecha] <= UltimoDia)
+			    )
+		displayFolder: Caja
+		lineageTag: 6d3bf302-e2d5-51b6-b320-61d7b33a2e63
+
+		formatStringDefinition = IF(ABS(SELECTEDMEASURE()) >= 1000000, "$0,,.00M", "$#,##0,.K")
+
+	/// Dinero que entra menos dinero que sale.
+	measure 'Movimiento neto de caja' = CALCULATE(SUM('Movimientos de caja'[Importe]), 'Movimientos de caja'[Flujo de caja] <> "Saldo inicial")
+		displayFolder: Caja
+		lineageTag: a495b4ca-ed32-5df4-8ba5-79b42377f7c8
+
+		formatStringDefinition = "+$#,##0,.K;-$#,##0,.K;$0"
+
+	/// Caja final proyectada después de los controles. Vender menos también reduce lo que deben los clientes, el inventario y las cuentas de proveedores, así que la caja puede aguantar al principio y caer después.
+	measure 'Caja según escenario' =
+			VAR EsteMes = MAX('Pronóstico de caja'[Mes])
+			VAR AlzaVentas = [Cambio en ventas elegido] / 100
+			VAR AlzaMargen = [Cambio en margen elegido] / 100
+			VAR DiasExtra = [Cambio en días de cobro elegido]
+			VAR TasaImpuesto = 0.27
+			VAR TodosLosMeses = CALCULATETABLE('Pronóstico de caja', REMOVEFILTERS(Calendario), REMOVEFILTERS('Pronóstico de caja'))
+			VAR HastaElMes = FILTER(TodosLosMeses, 'Pronóstico de caja'[Mes] <= EsteMes)
+			VAR UltimosDos = FILTER(HastaElMes, 'Pronóstico de caja'[Mes] >= EDATE(EsteMes, -1))
+			VAR Base = FILTER(HastaElMes, 'Pronóstico de caja'[Mes] = EsteMes)
+			// Utilidad que se gana o se pierde cada mes, después de impuestos. El impuesto nunca baja de cero
+			VAR UtilidadExtra =
+			    SUMX(
+			        HastaElMes,
+			        VAR Ganancia = AlzaVentas * ('Pronóstico de caja'[Ingresos] - 'Pronóstico de caja'[Costo de ventas]) + AlzaMargen * (1 + AlzaVentas) * 'Pronóstico de caja'[Ingresos]
+			        RETURN Ganancia - MAX('Pronóstico de caja'[Impuestos] + TasaImpuesto * Ganancia, 0) + 'Pronóstico de caja'[Impuestos]
+			    )
+			// Clientes: lo que deben sigue a las ventas de los dos últimos meses
+			VAR VentasPronostico = SUMX(UltimosDos, 'Pronóstico de caja'[Ingresos])
+			VAR VentasReales = CALCULATE([Ingresos], REMOVEFILTERS(Calendario), 'Libro mayor'[Mes] = EDATE(EsteMes, -1))
+			VAR VentasEscenario = VentasPronostico * (1 + AlzaVentas) + VentasReales
+			VAR PorCobrarBase = SUMX(Base, 'Pronóstico de caja'[Cuentas por cobrar])
+			VAR PorCobrarExtra = PorCobrarBase * (DIVIDE(VentasEscenario, VentasPronostico + VentasReales) - 1) + DiasExtra / 61 * VentasEscenario
+			// El inventario se mueve con las ventas
+			VAR InventarioExtra = AlzaVentas * SUMX(Base, 'Pronóstico de caja'[Inventario])
+			// Proveedores: lo que se les debe sigue a las compras de los dos últimos meses
+			VAR UltimosMeses = TOPN(2, TodosLosMeses, 'Pronóstico de caja'[Mes], DESC)
+			VAR ParteProveedores = DIVIDE(MAXX(TOPN(1, UltimosMeses, 'Pronóstico de caja'[Mes], DESC), 'Pronóstico de caja'[Cuentas por pagar]), SUMX(UltimosMeses, 'Pronóstico de caja'[Compras]))
+			VAR PrimerMes = MINX(TodosLosMeses, 'Pronóstico de caja'[Mes])
+			VAR InventarioInicial = CALCULATE(SUM(Saldos[Inventario]), REMOVEFILTERS(Calendario), Saldos[Mes] = EDATE(PrimerMes, -1))
+			VAR ComprasExtra = AlzaVentas * (SUMX(UltimosDos, 'Pronóstico de caja'[Compras]) + IF(EDATE(EsteMes, -1) <= PrimerMes, InventarioInicial))
+			VAR PorPagarExtra = ParteProveedores * ComprasExtra
+			RETURN
+			    IF(NOT ISBLANK(EsteMes), SUMX(Base, 'Pronóstico de caja'[Caja final]) + UtilidadExtra - PorCobrarExtra - InventarioExtra + PorPagarExtra)
+		displayFolder: Caja
+		lineageTag: fb641c9a-1ca6-5b19-ba09-7e1c7590eddb
+
+		formatStringDefinition = IF(ABS(SELECTEDMEASURE()) >= 1000000, "$0,,.00M", "$#,##0,.K")
+
+	/// Escenario de caja que parte del último saldo real, para que las dos líneas se unan en el gráfico.
+	measure 'Línea de pronóstico de caja' =
+			VAR UltimoReal = CALCULATE(MAX('Movimientos de caja'[Mes]), REMOVEFILTERS(Calendario))
+			RETURN
+			    IF(MIN(Calendario[Fecha]) = UltimoReal, [Saldo de caja], [Caja según escenario])
+		displayFolder: Caja
+		lineageTag: 24a0e7aa-dc1c-51d1-8b54-0181706a7b05
+
+		formatStringDefinition = IF(ABS(SELECTEDMEASURE()) >= 1000000, "$0,,.00M", "$#,##0,.K")
+
+	/// Límite inferior del rango de 80% alrededor del escenario de caja.
+	measure 'Línea inferior de caja' =
+			VAR UltimoReal = CALCULATE(MAX('Movimientos de caja'[Mes]), REMOVEFILTERS(Calendario))
+			RETURN
+			    IF(
+			        MIN(Calendario[Fecha]) = UltimoReal,
+			        [Saldo de caja],
+			        [Caja según escenario] + SUM('Pronóstico de caja'[Caja límite inferior]) - SUM('Pronóstico de caja'[Caja final])
+			    )
+		displayFolder: Caja
+		lineageTag: d32f42c1-4545-527e-bfdd-3ec80b9dcbcc
+
+		formatStringDefinition = IF(ABS(SELECTEDMEASURE()) >= 1000000, "$0,,.00M", "$#,##0,.K")
+
+	/// Límite superior del rango de 80% alrededor del escenario de caja.
+	measure 'Línea superior de caja' =
+			VAR UltimoReal = CALCULATE(MAX('Movimientos de caja'[Mes]), REMOVEFILTERS(Calendario))
+			RETURN
+			    IF(
+			        MIN(Calendario[Fecha]) = UltimoReal,
+			        [Saldo de caja],
+			        [Caja según escenario] + SUM('Pronóstico de caja'[Caja límite superior]) - SUM('Pronóstico de caja'[Caja final])
+			    )
+		displayFolder: Caja
+		lineageTag: 06543277-257d-5a35-8400-a54943e43d75
+
+		formatStringDefinition = IF(ABS(SELECTEDMEASURE()) >= 1000000, "$0,,.00M", "$#,##0,.K")
+
+	/// El control de caja mínima, dibujado como línea.
+	measure 'Línea de caja mínima' = IF(NOT ISBLANK([Saldo de caja]) || NOT ISBLANK([Caja según escenario]), [Caja mínima elegida])
+		displayFolder: Caja
+		lineageTag: 5d3e6029-29e6-5edf-835e-26f0c14305dc
+
+		formatStringDefinition = IF(ABS(SELECTEDMEASURE()) >= 1000000, "$0,,.00M", "$#,##0,.K")
+
+	/// Saldo de fin de mes más bajo proyectado en los próximos 12 meses.
+	measure 'Punto más bajo de caja' = MINX(VALUES('Pronóstico de caja'[Mes]), [Caja según escenario])
+		displayFolder: Caja
+		lineageTag: a209d579-84fc-5d38-b9f9-89b6bcec6ca1
+
+		formatStringDefinition = IF(ABS(SELECTEDMEASURE()) >= 1000000, "$0,,.00M", "$#,##0,.K")
+
+	/// Saldo de fin de mes más bajo si la caja sigue el borde inferior de la banda sombreada.
+	measure 'Punto más bajo, caso prudente' =
+			MINX(
+			    VALUES('Pronóstico de caja'[Mes]),
+			    [Caja según escenario] + CALCULATE(SUM('Pronóstico de caja'[Caja límite inferior]) - SUM('Pronóstico de caja'[Caja final]))
+			)
+		displayFolder: Caja
+		lineageTag: a49dbd86-9b87-57a5-9f0e-118d321ade6e
+
+		formatStringDefinition = IF(ABS(SELECTEDMEASURE()) >= 1000000, "$0,,.00M", "$#,##0,.K")
+
+	/// Mes en que la caja proyectada es más baja.
+	measure 'Mes del punto más bajo' =
+			VAR Peor = TOPN(1, VALUES('Pronóstico de caja'[Mes]), [Caja según escenario], ASC)
+			RETURN
+			    FORMAT(MAXX(Peor, 'Pronóstico de caja'[Mes]), "mmmm", "es-ES") & " de " & YEAR(MAXX(Peor, 'Pronóstico de caja'[Mes]))
+		displayFolder: Caja
+		lineageTag: 00528d89-a8a3-5c07-aa67-eaf3667e0d1e
+
+	/// Meses pronosticados que cierran por debajo de la caja mínima.
+	measure 'Meses bajo el mínimo' = COUNTROWS(FILTER(VALUES('Pronóstico de caja'[Mes]), [Caja según escenario] < [Caja mínima elegida])) + 0
+		formatString: 0
+		displayFolder: Caja
+		lineageTag: 334f1425-5b4c-57af-89b8-05590c2c94aa
+
+	/// Caja proyectada al final del pronóstico.
+	measure 'Caja en 12 meses' =
+			VAR UltimoMes = MAX('Pronóstico de caja'[Mes])
+			RETURN
+			    CALCULATE([Caja según escenario], 'Pronóstico de caja'[Mes] = UltimoMes)
+		displayFolder: Caja
+		lineageTag: 987ea7d1-f985-5996-9457-af37d3f08376
+
+		formatStringDefinition = IF(ABS(SELECTEDMEASURE()) >= 1000000, "$0,,.00M", "$#,##0,.K")
+
+	/// Facturas sin pagar en la fecha de cierre.
+	measure 'Por cobrar' = SUM('Facturas pendientes'[Importe pendiente])
+		displayFolder: Cobranza
+		lineageTag: 1261ea5d-8309-5b04-84fb-a99e4b5f0c49
+
+		formatStringDefinition = IF(ABS(SELECTEDMEASURE()) >= 1000000, "$0,,.00M", "$#,##0,.K")
+
+	/// Facturas sin pagar que ya vencieron.
+	measure Vencido = CALCULATE([Por cobrar], 'Facturas pendientes'[Días de atraso] > 0)
+		displayFolder: Cobranza
+		lineageTag: 313b6eb8-27cf-509d-835a-652a66c55920
+
+		formatStringDefinition = IF(ABS(SELECTEDMEASURE()) >= 1000000, "$0,,.00M", "$#,##0,.K")
+
+	/// Parte de lo que está por cobrar que ya venció.
+	measure 'Vencido %' = DIVIDE([Vencido], [Por cobrar])
+		formatString: 0.0%
+		displayFolder: Cobranza
+		lineageTag: bcd57bc3-9aa9-54ea-8fe6-9278402ea0e9
+
+	/// Puesto del cliente según su monto vencido.
+	measure 'Puesto por monto vencido' = RANKX(ALL(Cliente), [Vencido])
+		formatString: 0
+		displayFolder: Cobranza
+		lineageTag: 632d9ad0-12aa-5563-98a7-f94d32c4ba74
+
+	/// Días de atraso de la factura sin pagar más antigua.
+	measure 'Factura más antigua' = MAX('Facturas pendientes'[Días de atraso])
+		formatString: 0" días"
+		displayFolder: Cobranza
+		lineageTag: e93449d4-068a-52e3-bbae-fc17c857c2c6
+
+	/// Días promedio que tardan en pagar los clientes, según el saldo y las ventas de los dos últimos meses. Un mes a la vez.
+	measure 'Días de cobro' =
+			VAR UltimoDia = MAX(Calendario[Fecha])
+			VAR Adeudado = SUM(Saldos[Cuentas por cobrar])
+			VAR DosMeses = CALCULATE([Ingresos], DATESINPERIOD(Calendario[Fecha], UltimoDia, -2, MONTH))
+			RETURN
+			    IF(NOT ISBLANK(Adeudado) && COUNTROWS(VALUES(Saldos[Mes])) = 1, DIVIDE(Adeudado, DosMeses) * 61)
+		formatString: 0
+		displayFolder: Cobranza
+		lineageTag: 3e9cb4b1-b65e-50ba-8ad7-1b42ef242905
+
+	/// Días de cobro en el último mes cerrado.
+	measure 'Días de cobro actuales' = CALCULATE([Días de cobro], Calendario[Meses desde el cierre] = 0)
+		formatString: 0
+		displayFolder: Cobranza
+		lineageTag: 410341df-84a9-5e7c-9b67-c841cbc712bb
+
+	/// Días de cobro 12 meses antes del último cierre.
+	measure 'Días de cobro hace un año' = CALCULATE([Días de cobro], Calendario[Meses desde el cierre] = -12)
+		formatString: 0
+		displayFolder: Cobranza
+		lineageTag: fd00b27d-9285-5e2a-a520-5d6d8cd6fa1d
+
+	/// Lo que pasó de verdad.
+	measure 'Valor real' = SUM('Prueba del pronóstico'[Real])
+		displayFolder: Precisión del pronóstico
+		lineageTag: c1b4ec87-6b07-5c1c-8220-5dd7aa93759a
+
+		formatStringDefinition = IF(ABS(SELECTEDMEASURE()) >= 1000000, "$0,,.00M", "$#,##0,.K")
+
+	/// Lo que dijo el modelo, solo con los datos disponibles en ese momento.
+	measure 'Pronóstico del modelo' = SUM('Prueba del pronóstico'[Modelo])
+		displayFolder: Precisión del pronóstico
+		lineageTag: 8a604f3f-5e3d-534b-abd6-b61df78dc9cc
+
+		formatStringDefinition = IF(ABS(SELECTEDMEASURE()) >= 1000000, "$0,,.00M", "$#,##0,.K")
+
+	/// Distancia promedio entre el modelo y la realidad.
+	measure 'Error promedio, modelo' = AVERAGEX('Prueba del pronóstico', ABS('Prueba del pronóstico'[Modelo] - 'Prueba del pronóstico'[Real]))
+		displayFolder: Precisión del pronóstico
+		lineageTag: 4de2e421-8327-51cf-8fa0-a5bcd0b41e5d
+
+		formatStringDefinition = IF(ABS(SELECTEDMEASURE()) >= 1000000, "$0,,.00M", "$#,##0,.K")
+
+	/// La misma prueba para una regla simple: año pasado más crecimiento en ingresos, sin cambios en caja.
+	measure 'Error promedio, regla simple' = AVERAGEX('Prueba del pronóstico', ABS('Prueba del pronóstico'[Regla simple] - 'Prueba del pronóstico'[Real]))
+		displayFolder: Precisión del pronóstico
+		lineageTag: 9272be03-3b79-5a59-9410-1652e4c3bd8b
+
+		formatStringDefinition = IF(ABS(SELECTEDMEASURE()) >= 1000000, "$0,,.00M", "$#,##0,.K")
+
+	/// Error promedio en ingresos, como parte de los ingresos reales.
+	measure 'Error en ingresos, modelo' = CALCULATE(DIVIDE(SUMX('Prueba del pronóstico', ABS('Prueba del pronóstico'[Modelo] - 'Prueba del pronóstico'[Real])), SUM('Prueba del pronóstico'[Real])), 'Prueba del pronóstico'[Concepto] = "Ingresos")
+		formatString: 0.0%
+		displayFolder: Precisión del pronóstico
+		lineageTag: feb04190-fa5e-5c54-807d-4124d92dfe26
+
+	/// El mismo error para la regla simple.
+	measure 'Error en ingresos, regla simple' = CALCULATE(DIVIDE(SUMX('Prueba del pronóstico', ABS('Prueba del pronóstico'[Regla simple] - 'Prueba del pronóstico'[Real])), SUM('Prueba del pronóstico'[Real])), 'Prueba del pronóstico'[Concepto] = "Ingresos")
+		formatString: 0.0%
+		displayFolder: Precisión del pronóstico
+		lineageTag: d32e8190-6c16-5359-8832-fd910a6280bf
+
+	/// Número de fechas pasadas en las que se volvió a ejecutar el modelo.
+	measure 'Pronósticos probados' = DISTINCTCOUNT('Prueba del pronóstico'[Fecha del pronóstico])
+		formatString: 0
+		displayFolder: Precisión del pronóstico
+		lineageTag: 8bd98a35-63a8-5b93-9b78-798af93f1fba
+
+	/// Comparación que va bajo la tarjeta de Ingresos.
+	measure 'Ingresos nota' =
+			VAR Brecha = [Ingresos vs presupuesto %]
+			RETURN
+			    IF(Brecha < 0, "▼ ", "▲ ") & FORMAT(ABS(Brecha), "0.0%") & " vs presupuesto"
+		isHidden
+		displayFolder: Textos y colores
+		lineageTag: a8dfa5a2-5441-52a5-9020-e82ae4fda50e
+
+	/// Color de la comparación.
+	measure 'Ingresos nota color' =
+			VAR Brecha = [Ingresos vs presupuesto]
+			RETURN
+			    IF(ROUND(Brecha, 4) < 0, "#B5202E", "#1E7B4F")
+		isHidden
+		displayFolder: Textos y colores
+		lineageTag: 415e3827-f53b-5141-a187-2e921ead1a43
+
+	/// Comparación que va bajo la tarjeta de EBITDA.
+	measure 'EBITDA nota' =
+			VAR Brecha = [EBITDA vs presupuesto %]
+			RETURN
+			    IF(Brecha < 0, "▼ ", "▲ ") & FORMAT(ABS(Brecha), "0.0%") & " vs presupuesto"
+		isHidden
+		displayFolder: Textos y colores
+		lineageTag: 6811c6c2-945d-5f8b-baf0-8e07b01ab197
+
+	/// Color de la comparación.
+	measure 'EBITDA nota color' =
+			VAR Brecha = [EBITDA vs presupuesto]
+			RETURN
+			    IF(ROUND(Brecha, 4) < 0, "#B5202E", "#1E7B4F")
+		isHidden
+		displayFolder: Textos y colores
+		lineageTag: bfe0a032-ef7e-5952-9bae-d1414023aaaf
+
+	/// Comparación que va bajo la tarjeta de Utilidad neta.
+	measure 'Utilidad neta nota' =
+			VAR Brecha = [Utilidad neta vs presupuesto %]
+			RETURN
+			    IF(Brecha < 0, "▼ ", "▲ ") & FORMAT(ABS(Brecha), "0.0%") & " vs presupuesto"
+		isHidden
+		displayFolder: Textos y colores
+		lineageTag: b4651ace-a0e2-5bfd-a0d8-8ea33b11e631
+
+	/// Color de la comparación.
+	measure 'Utilidad neta nota color' =
+			VAR Brecha = [Utilidad neta vs presupuesto]
+			RETURN
+			    IF(ROUND(Brecha, 4) < 0, "#B5202E", "#1E7B4F")
+		isHidden
+		displayFolder: Textos y colores
+		lineageTag: aaf231a0-7081-55f1-a67a-836dfe5300c1
+
+	/// Comparación que va bajo la tarjeta de Margen bruto.
+	measure 'Margen bruto nota' =
+			VAR Brecha = [Margen bruto vs presupuesto]
+			RETURN
+			    IF(Brecha < 0, "▼ ", "▲ ") & FORMAT(ABS(Brecha), "0.0") & " pts vs presupuesto"
+		isHidden
+		displayFolder: Textos y colores
+		lineageTag: 081c5ad0-0ecf-5f49-9b40-d497a444c254
+
+	/// Color de la comparación.
+	measure 'Margen bruto nota color' =
+			VAR Brecha = [Margen bruto vs presupuesto]
+			RETURN
+			    IF(ROUND(Brecha, 4) < 0, "#B5202E", "#1E7B4F")
+		isHidden
+		displayFolder: Textos y colores
+		lineageTag: 87dc373b-6494-58b6-9229-59c6137d1491
+
+	/// Comparación que va bajo la tarjeta de Caja.
+	measure 'Saldo de caja nota' =
+			VAR UltimoDia = MAX(Calendario[Fecha])
+			VAR SaldoAnterior = CALCULATE(SUM('Movimientos de caja'[Importe]), REMOVEFILTERS(Calendario), Calendario[Fecha] <= EDATE(UltimoDia, -12))
+			VAR Brecha = [Saldo de caja] - SaldoAnterior
+			RETURN
+			    IF(Brecha < 0, "▼ ", "▲ ") & FORMAT(ABS(Brecha), "$#,##0,K") & " vs hace un año"
+		isHidden
+		displayFolder: Textos y colores
+		lineageTag: 617a2b0f-7416-5c3e-889a-87b83cfe9fe0
+
+	/// Color de la comparación.
+	measure 'Saldo de caja nota color' =
+			VAR UltimoDia = MAX(Calendario[Fecha])
+			VAR SaldoAnterior = CALCULATE(SUM('Movimientos de caja'[Importe]), REMOVEFILTERS(Calendario), Calendario[Fecha] <= EDATE(UltimoDia, -12))
+			RETURN
+			    IF([Saldo de caja] < SaldoAnterior, "#B5202E", "#1E7B4F")
+		isHidden
+		displayFolder: Textos y colores
+		lineageTag: a7e39817-ca4f-548b-9784-836a6f4308e3
+
+	/// Titular de la página Resumen. Se reescribe con el mes y la vista elegidos.
+	measure 'Titular de Resumen' = "Ventas " & FORMAT([Ingresos vs presupuesto %], "+0.0%;-0.0%;0.0%") & ", EBITDA " & FORMAT([EBITDA vs presupuesto %], "+0.0%;-0.0%;0.0%") & " y margen bruto " & FORMAT([Margen bruto vs presupuesto], "+0.0;-0.0;0.0") & " puntos frente al presupuesto"
+		displayFolder: Textos y colores
+		lineageTag: 8a9a269e-7316-52c7-a634-dfd8315e29ed
+
+	/// Titular de la página Resultados.
+	measure 'Titular de Resultados' =
+			VAR Utilidad = [Utilidad neta]
+			VAR Brecha = [Utilidad neta vs presupuesto]
+			RETURN
+			    "La utilidad neta es " & FORMAT(Utilidad, IF(ABS(Utilidad) >= 1000000, "$0.00,,M", "$#,##0,K")) & ", " & FORMAT(ABS(Brecha), "$#,##0,K") & IF(Brecha < 0, " por debajo", " por encima") & " del presupuesto"
+		displayFolder: Textos y colores
+		lineageTag: 0fc15786-a451-505a-a1c6-4fb0e4ac5159
+
+	/// Titular de la página Gastos.
+	measure 'Titular de Gastos' =
+			VAR Brecha = [Gastos operativos vs presupuesto]
+			VAR Peor = TOPN(1, FILTER(VALUES('Área'[Área]), NOT ISBLANK([Gastos operativos presupuesto])), [Gastos operativos vs presupuesto], ASC)
+			VAR NombrePeor = MAXX(Peor, 'Área'[Área])
+			VAR BrechaPeor = MAXX(Peor, [Gastos operativos vs presupuesto])
+			RETURN
+			    "Gastos " & FORMAT(ABS(Brecha), "$#,##0,K") & IF(Brecha < 0, " sobre", " bajo") & " el presupuesto"
+			        & IF(BrechaPeor < 0, ". Mayor exceso: " & NombrePeor & ", con " & FORMAT(ABS(BrechaPeor), "$#,##0,K"))
+		displayFolder: Textos y colores
+		lineageTag: cadb2355-5bad-58c2-b094-4069d8a4c172
+
+	/// Titular de la página Pronóstico de caja. Reacciona a los controles.
+	measure 'Titular de Pronóstico de caja' =
+			VAR Minimo = [Caja mínima elegida]
+			VAR MasBajo = [Punto más bajo de caja]
+			VAR MesesBajo = [Meses bajo el mínimo]
+			RETURN
+			    IF(
+			        MesesBajo = 0,
+			        "La caja se mantiene sobre el mínimo de " & FORMAT(Minimo, "$#,##0,K") & ". El punto más bajo es " & FORMAT(MasBajo, "$#,##0,K") & " en " & [Mes del punto más bajo],
+			        "La caja queda bajo el mínimo de " & FORMAT(Minimo, "$#,##0,K") & " durante " & MesesBajo & IF(MesesBajo = 1, " mes", " meses") & ". El punto más bajo es " & FORMAT(MasBajo, "$#,##0,K") & " en " & [Mes del punto más bajo]
+			    )
+		displayFolder: Textos y colores
+		lineageTag: 4afce30c-6440-5980-8ebf-04f6b6530819
+
+	/// Rojo cuando el caso prudente queda bajo el mínimo.
+	measure 'Punto más bajo, caso prudente color' = IF([Punto más bajo, caso prudente] < [Caja mínima elegida], "#B5202E", "#17202B")
+		isHidden
+		displayFolder: Textos y colores
+		lineageTag: fd6d261e-8b66-5af7-be93-734ca815b98e
+
+	/// Rojo cuando el punto más bajo queda bajo el mínimo.
+	measure 'Punto más bajo de caja color' = IF([Punto más bajo de caja] < [Caja mínima elegida], "#B5202E", "#17202B")
+		isHidden
+		displayFolder: Textos y colores
+		lineageTag: 659cb9f5-124a-59cb-8f63-7eaef163077c
+
+	/// Titular de la página Cobranza.
+	measure 'Titular de Cobranza' =
+			VAR MontoVencido = [Vencido]
+			VAR TresPrimeros = CALCULATE([Vencido], TOPN(3, ALL(Cliente), [Vencido], DESC))
+			RETURN
+			    FORMAT(MontoVencido, "$#,##0,K") & " está vencido, el " & FORMAT([Vencido %], "0%") & " de lo que deben los clientes. Tres clientes concentran el " & FORMAT(DIVIDE(TresPrimeros, MontoVencido), "0%")
+		displayFolder: Textos y colores
+		lineageTag: 5005e8ab-52ce-5a69-af5b-4490aacb4206
+
+	/// Titular de la página Precisión.
+	measure 'Titular de Precisión' =
+			VAR Que = SELECTEDVALUE('Prueba del pronóstico'[Concepto], "Ingresos")
+			VAR Meses = SELECTEDVALUE('Prueba del pronóstico'[Meses de anticipación])
+			VAR Horizonte = IF(ISBLANK(Meses), "En promedio", "A " & Meses & IF(Meses = 1, " mes", " meses"))
+			RETURN
+			    IF(
+			        Que = "Ingresos",
+			        Horizonte & ", el pronóstico de ingresos falla por " & FORMAT([Error en ingresos, modelo], "0.0%") & ". El año pasado más crecimiento falla por " & FORMAT([Error en ingresos, regla simple], "0.0%"),
+			        Horizonte & ", el pronóstico de caja falla por " & FORMAT([Error promedio, modelo], "$#,##0,K") & ". Suponer que nada cambia falla por " & FORMAT([Error promedio, regla simple], "$#,##0,K")
+			    )
+		displayFolder: Textos y colores
+		lineageTag: c182d815-966a-5d9e-8c29-47d6a7e28c9e
+
+	/// Línea que va debajo de cada titular.
+	measure 'Fecha del informe' =
+			VAR UltimoCierre = CALCULATE(MAX('Libro mayor'[Mes]), REMOVEFILTERS())
+			RETURN
+			    "Altura Coffee Supply  |  Dólares  |  Cierre de " & FORMAT(UltimoCierre, "mmmm", "es-ES") & " de " & YEAR(UltimoCierre)
+		displayFolder: Textos y colores
+		lineageTag: cd2519db-55ce-53bf-ba2b-fcb48c9974de
+
+	/// Verde por debajo del presupuesto, rojo por encima.
+	measure 'Color de variación' =
+			VAR Brecha = [Gastos operativos vs presupuesto]
+			RETURN
+			    IF(ROUND(Brecha, 4) < 0, "#B5202E", "#1E7B4F")
+		isHidden
+		displayFolder: Textos y colores
+		lineageTag: 1893ba01-7caf-584a-af79-7719b2542271
+
+	/// Fondo de las celdas de la tabla de gastos: rojo si supera el presupuesto, verde si queda por debajo.
+	measure 'Mapa de color de variación' =
+			VAR Brecha = [Gastos operativos vs presupuesto]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(Brecha), "#FFFFFF",
+			        Brecha <= -3000, "#F1B9BD",
+			        Brecha <= -1000, "#F9DEE0",
+			        Brecha < 1000, "#FFFFFF",
+			        Brecha < 3000, "#DCEFE4",
+			        "#B7DDC6"
+			    )
+		isHidden
+		displayFolder: Textos y colores
+		lineageTag: b88f27ce-ad0b-54c0-8810-56973c9b3cc1
+
+	/// Verde por encima del presupuesto, rojo por debajo.
+	measure 'Color de variación de ingresos' =
+			VAR Brecha = [Ingresos vs presupuesto %]
+			RETURN
+			    IF(ROUND(Brecha, 4) < 0, "#B5202E", "#1E7B4F")
+		isHidden
+		displayFolder: Textos y colores
+		lineageTag: 858eeba4-690d-5d78-9aa4-52e617f8de35
+
+	/// Verde por encima del presupuesto, rojo por debajo.
+	measure 'Color de variación de margen' =
+			VAR Brecha = [Margen bruto vs presupuesto]
+			RETURN
+			    IF(ROUND(Brecha, 4) < 0, "#B5202E", "#1E7B4F")
+		isHidden
+		displayFolder: Textos y colores
+		lineageTag: a41af805-ae22-5d7d-8894-222b3a0a6ad6
+
+	column Columna
+		dataType: string
+		isHidden
+		lineageTag: da9bb506-4d7f-5d1c-a686-9eb7079001da
+		summarizeBy: none
+		sourceColumn: Columna
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Medidas = m
+		mode: import
+		source =
+				let
+				    Origen = #table(type table [Columna = text], {})
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+

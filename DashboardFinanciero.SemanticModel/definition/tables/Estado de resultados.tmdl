@@ -1,0 +1,93 @@
+/// Diseño del estado de resultados. No se relaciona con otras tablas: las medidas de Línea leen la fila y devuelven su valor.
+table 'Estado de resultados'
+	lineageTag: 9f1dca9b-d040-581c-9f4f-575e41dbc626
+
+	column Orden
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3d2d9775-e8cb-583a-8ecf-f0a3cecb9d7e
+		summarizeBy: none
+		sourceColumn: Orden
+
+		annotation SummarizationSetBy = User
+
+	column Línea
+		dataType: string
+		lineageTag: 0ee28389-8e1d-594e-9133-b78e6fd5fb0c
+		summarizeBy: none
+		sourceColumn: Línea
+		sortByColumn: Orden
+
+		annotation SummarizationSetBy = User
+
+	column Tipo
+		dataType: string
+		isHidden
+		lineageTag: 178bcfc4-e1f6-548e-972f-7d49c5653251
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = User
+
+	/// 1 cuando más es mejor para la utilidad, -1 cuando menos es mejor.
+	column Signo
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3d89a9ac-892b-5b62-a767-9c9f426dc2e7
+		summarizeBy: none
+		sourceColumn: Signo
+
+		annotation SummarizationSetBy = User
+
+	column 'Código de cuenta'
+		dataType: string
+		isHidden
+		lineageTag: 899e2dfa-6ce4-59ed-a90d-0421f547affb
+		summarizeBy: none
+		sourceColumn: Código de cuenta
+
+		annotation SummarizationSetBy = User
+
+	column Estilo
+		dataType: string
+		isHidden
+		lineageTag: 71c9bb02-657c-5b87-8449-138494b47099
+		summarizeBy: none
+		sourceColumn: Estilo
+
+		annotation SummarizationSetBy = User
+
+	partition 'Estado de resultados' = m
+		mode: import
+		source =
+				let
+				    Origen = #table(
+				        type table [Orden = Int64.Type, #"Línea" = text, Tipo = text, Signo = Int64.Type, #"Código de cuenta" = text, Estilo = text],
+				        {
+				            {1, "Ingresos", "importe", 1, null, "total"},
+				            {2, "Costo de ventas", "importe", -1, null, "línea"},
+				            {3, "Utilidad bruta", "importe", 1, null, "total"},
+				            {4, " Margen bruto", "porcentaje", 1, null, "ratio"},
+				            {5, " Nómina", "importe", -1, "6100", "línea"},
+				            {6, " Viajes y comisiones", "importe", -1, "6200", "línea"},
+				            {7, " Publicidad", "importe", -1, "6300", "línea"},
+				            {8, " Fletes y combustible", "importe", -1, "6400", "línea"},
+				            {9, " Software y hosting", "importe", -1, "6500", "línea"},
+				            {10, " Alquiler y servicios", "importe", -1, "6600", "línea"},
+				            {11, " Honorarios profesionales", "importe", -1, "6700", "línea"},
+				            {12, "Gastos operativos", "importe", -1, null, "línea"},
+				            {13, "EBITDA", "importe", 1, null, "total"},
+				            {14, " Margen EBITDA", "porcentaje", 1, null, "ratio"},
+				            {15, "Depreciación", "importe", -1, null, "línea"},
+				            {16, "Intereses", "importe", -1, null, "línea"},
+				            {17, "Impuesto a la renta", "importe", -1, null, "línea"},
+				            {18, "Utilidad neta", "importe", 1, null, "total"}
+				        }
+				    )
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+

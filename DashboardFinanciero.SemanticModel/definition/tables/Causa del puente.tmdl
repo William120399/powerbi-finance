@@ -1,0 +1,42 @@
+/// Causas del cambio del EBITDA entre presupuesto y real.
+table 'Causa del puente'
+	lineageTag: 3f28966f-aae8-54f6-8763-4f7420568afa
+
+	column Causa
+		dataType: string
+		lineageTag: 3550ded4-88b0-5841-8e57-e5d80c2c0f4b
+		summarizeBy: none
+		sourceColumn: Causa
+		sortByColumn: 'Orden de causa'
+
+		annotation SummarizationSetBy = User
+
+	column 'Orden de causa'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 273479b1-efd5-5c4d-b804-4ae00548c7f2
+		summarizeBy: none
+		sourceColumn: Orden de causa
+
+		annotation SummarizationSetBy = User
+
+	partition 'Causa del puente' = m
+		mode: import
+		source =
+				let
+				    Origen = #table(
+				        type table [Causa = text, #"Orden de causa" = Int64.Type],
+				        {
+				            {"Volumen", 1},
+				            {"Margen", 2},
+				            {"Tecnología", 3},
+				            {"Logística", 4},
+				            {"Otros", 5}
+				        }
+				    )
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,350 @@
+Mes,Flujo de caja,Importe
+2022-01-01,Saldo inicial,520000
+2022-02-01,Cobros,389534
+2022-02-01,Proveedores,-232703
+2022-02-01,Gastos operativos,-152662
+2022-02-01,Impuestos,0
+2022-02-01,Servicio de deuda,-14668
+2022-02-01,Inversión,-1927
+2022-03-01,Cobros,369760
+2022-03-01,Proveedores,-240958
+2022-03-01,Gastos operativos,-155768
+2022-03-01,Impuestos,0
+2022-03-01,Servicio de deuda,-14636
+2022-03-01,Inversión,-19300
+2022-04-01,Cobros,375747
+2022-04-01,Proveedores,-249388
+2022-04-01,Gastos operativos,-159626
+2022-04-01,Impuestos,0
+2022-04-01,Servicio de deuda,-14603
+2022-04-01,Inversión,-2790
+2022-05-01,Cobros,411483
+2022-05-01,Proveedores,-275057
+2022-05-01,Gastos operativos,-163525
+2022-05-01,Impuestos,-1887
+2022-05-01,Servicio de deuda,-14571
+2022-05-01,Inversión,-4214
+2022-06-01,Cobros,444809
+2022-06-01,Proveedores,-314455
+2022-06-01,Gastos operativos,-161120
+2022-06-01,Impuestos,-8063
+2022-06-01,Servicio de deuda,-14539
+2022-06-01,Inversión,-1386
+2022-07-01,Cobros,500655
+2022-07-01,Proveedores,-298877
+2022-07-01,Gastos operativos,-161343
+2022-07-01,Impuestos,-4646
+2022-07-01,Servicio de deuda,-14507
+2022-07-01,Inversión,-3809
+2022-08-01,Cobros,508530
+2022-08-01,Proveedores,-292808
+2022-08-01,Gastos operativos,-164229
+2022-08-01,Impuestos,-2074
+2022-08-01,Servicio de deuda,-14475
+2022-08-01,Inversión,-3306
+2022-09-01,Cobros,470347
+2022-09-01,Proveedores,-275063
+2022-09-01,Gastos operativos,-158561
+2022-09-01,Impuestos,0
+2022-09-01,Servicio de deuda,-14442
+2022-09-01,Inversión,-12556
+2022-10-01,Cobros,480633
+2022-10-01,Proveedores,-242328
+2022-10-01,Gastos operativos,-159701
+2022-10-01,Impuestos,0
+2022-10-01,Servicio de deuda,-14410
+2022-10-01,Inversión,-1617
+2022-11-01,Cobros,429831
+2022-11-01,Proveedores,-275334
+2022-11-01,Gastos operativos,-162535
+2022-11-01,Impuestos,0
+2022-11-01,Servicio de deuda,-14378
+2022-11-01,Inversión,-4861
+2022-12-01,Cobros,394192
+2022-12-01,Proveedores,-249699
+2022-12-01,Gastos operativos,-159615
+2022-12-01,Impuestos,0
+2022-12-01,Servicio de deuda,-14346
+2022-12-01,Inversión,-1622
+2023-01-01,Cobros,419488
+2023-01-01,Proveedores,-243049
+2023-01-01,Gastos operativos,-162012
+2023-01-01,Impuestos,0
+2023-01-01,Servicio de deuda,-14314
+2023-01-01,Inversión,-4297
+2023-02-01,Cobros,414649
+2023-02-01,Proveedores,-262978
+2023-02-01,Gastos operativos,-162791
+2023-02-01,Impuestos,0
+2023-02-01,Servicio de deuda,-14281
+2023-02-01,Inversión,-1037
+2023-03-01,Cobros,420398
+2023-03-01,Proveedores,-255152
+2023-03-01,Gastos operativos,-165080
+2023-03-01,Impuestos,-818
+2023-03-01,Servicio de deuda,-14249
+2023-03-01,Inversión,-3878
+2023-04-01,Cobros,445765
+2023-04-01,Proveedores,-298339
+2023-04-01,Gastos operativos,-165569
+2023-04-01,Impuestos,-3167
+2023-04-01,Servicio de deuda,-14217
+2023-04-01,Inversión,-2219
+2023-05-01,Cobros,473897
+2023-05-01,Proveedores,-313595
+2023-05-01,Gastos operativos,-170580
+2023-05-01,Impuestos,-5831
+2023-05-01,Servicio de deuda,-14185
+2023-05-01,Inversión,-2514
+2023-06-01,Cobros,469635
+2023-06-01,Proveedores,-322639
+2023-06-01,Gastos operativos,-169866
+2023-06-01,Impuestos,-9389
+2023-06-01,Servicio de deuda,-14153
+2023-06-01,Inversión,-4519
+2023-07-01,Cobros,533204
+2023-07-01,Proveedores,-337932
+2023-07-01,Gastos operativos,-169020
+2023-07-01,Impuestos,-8882
+2023-07-01,Servicio de deuda,-14120
+2023-07-01,Inversión,-2574
+2023-08-01,Cobros,586889
+2023-08-01,Proveedores,-300903
+2023-08-01,Gastos operativos,-170942
+2023-08-01,Impuestos,-1736
+2023-08-01,Servicio de deuda,-14088
+2023-08-01,Inversión,-3136
+2023-09-01,Cobros,516186
+2023-09-01,Proveedores,-286499
+2023-09-01,Gastos operativos,-176508
+2023-09-01,Impuestos,-2660
+2023-09-01,Servicio de deuda,-14056
+2023-09-01,Inversión,-3465
+2023-10-01,Cobros,484277
+2023-10-01,Proveedores,-284546
+2023-10-01,Gastos operativos,-170842
+2023-10-01,Impuestos,0
+2023-10-01,Servicio de deuda,-14024
+2023-10-01,Inversión,-1046
+2023-11-01,Cobros,457073
+2023-11-01,Proveedores,-267756
+2023-11-01,Gastos operativos,-168074
+2023-11-01,Impuestos,0
+2023-11-01,Servicio de deuda,-13992
+2023-11-01,Inversión,-3766
+2023-12-01,Cobros,456886
+2023-12-01,Proveedores,-282738
+2023-12-01,Gastos operativos,-171369
+2023-12-01,Impuestos,0
+2023-12-01,Servicio de deuda,-13959
+2023-12-01,Inversión,-4795
+2024-01-01,Cobros,454178
+2024-01-01,Proveedores,-266318
+2024-01-01,Gastos operativos,-175649
+2024-01-01,Impuestos,0
+2024-01-01,Servicio de deuda,-13927
+2024-01-01,Inversión,-2607
+2024-02-01,Cobros,423872
+2024-02-01,Proveedores,-257947
+2024-02-01,Gastos operativos,-171856
+2024-02-01,Impuestos,0
+2024-02-01,Servicio de deuda,-13895
+2024-02-01,Inversión,-4370
+2024-03-01,Cobros,442009
+2024-03-01,Proveedores,-274474
+2024-03-01,Gastos operativos,-176629
+2024-03-01,Impuestos,0
+2024-03-01,Servicio de deuda,-13863
+2024-03-01,Inversión,-1917
+2024-04-01,Cobros,466507
+2024-04-01,Proveedores,-301869
+2024-04-01,Gastos operativos,-177387
+2024-04-01,Impuestos,-4130
+2024-04-01,Servicio de deuda,-13831
+2024-04-01,Inversión,-3184
+2024-05-01,Cobros,492439
+2024-05-01,Proveedores,-349705
+2024-05-01,Gastos operativos,-181282
+2024-05-01,Impuestos,-7449
+2024-05-01,Servicio de deuda,-13798
+2024-05-01,Inversión,-29665
+2024-06-01,Cobros,512001
+2024-06-01,Proveedores,-319909
+2024-06-01,Gastos operativos,-181316
+2024-06-01,Impuestos,-11713
+2024-06-01,Servicio de deuda,-13766
+2024-06-01,Inversión,-1831
+2024-07-01,Cobros,621787
+2024-07-01,Proveedores,-398955
+2024-07-01,Gastos operativos,-181937
+2024-07-01,Impuestos,-9649
+2024-07-01,Servicio de deuda,-13734
+2024-07-01,Inversión,-21276
+2024-08-01,Cobros,577906
+2024-08-01,Proveedores,-329901
+2024-08-01,Gastos operativos,-177583
+2024-08-01,Impuestos,-7964
+2024-08-01,Servicio de deuda,-13702
+2024-08-01,Inversión,-1114
+2024-09-01,Cobros,564022
+2024-09-01,Proveedores,-309262
+2024-09-01,Gastos operativos,-177569
+2024-09-01,Impuestos,-3759
+2024-09-01,Servicio de deuda,-13669
+2024-09-01,Inversión,-4959
+2024-10-01,Cobros,543272
+2024-10-01,Proveedores,-325882
+2024-10-01,Gastos operativos,-178135
+2024-10-01,Impuestos,-1933
+2024-10-01,Servicio de deuda,-13637
+2024-10-01,Inversión,-3805
+2024-11-01,Cobros,500612
+2024-11-01,Proveedores,-286251
+2024-11-01,Gastos operativos,-180767
+2024-11-01,Impuestos,-2009
+2024-11-01,Servicio de deuda,-13605
+2024-11-01,Inversión,-17906
+2024-12-01,Cobros,545919
+2024-12-01,Proveedores,-335160
+2024-12-01,Gastos operativos,-180453
+2024-12-01,Impuestos,-1655
+2024-12-01,Servicio de deuda,-13573
+2024-12-01,Inversión,-3418
+2025-01-01,Cobros,482252
+2025-01-01,Proveedores,-289342
+2025-01-01,Gastos operativos,-181847
+2025-01-01,Impuestos,0
+2025-01-01,Servicio de deuda,-13541
+2025-01-01,Inversión,-1220
+2025-02-01,Cobros,494593
+2025-02-01,Proveedores,-315773
+2025-02-01,Gastos operativos,-182566
+2025-02-01,Impuestos,0
+2025-02-01,Servicio de deuda,-13508
+2025-02-01,Inversión,-3659
+2025-03-01,Cobros,488269
+2025-03-01,Proveedores,-274001
+2025-03-01,Gastos operativos,-182386
+2025-03-01,Impuestos,-3207
+2025-03-01,Servicio de deuda,-13476
+2025-03-01,Inversión,-4373
+2025-04-01,Cobros,502631
+2025-04-01,Proveedores,-365251
+2025-04-01,Gastos operativos,-184550
+2025-04-01,Impuestos,-8037
+2025-04-01,Servicio de deuda,-13444
+2025-04-01,Inversión,-18318
+2025-05-01,Cobros,577126
+2025-05-01,Proveedores,-361674
+2025-05-01,Gastos operativos,-186836
+2025-05-01,Impuestos,-12323
+2025-05-01,Servicio de deuda,-13412
+2025-05-01,Inversión,-29465
+2025-06-01,Cobros,551834
+2025-06-01,Proveedores,-353443
+2025-06-01,Gastos operativos,-186366
+2025-06-01,Impuestos,-15273
+2025-06-01,Servicio de deuda,-13380
+2025-06-01,Inversión,-1592
+2025-07-01,Cobros,641371
+2025-07-01,Proveedores,-380422
+2025-07-01,Gastos operativos,-188304
+2025-07-01,Impuestos,-14166
+2025-07-01,Servicio de deuda,-13347
+2025-07-01,Inversión,-3633
+2025-08-01,Cobros,626901
+2025-08-01,Proveedores,-351420
+2025-08-01,Gastos operativos,-187688
+2025-08-01,Impuestos,-8243
+2025-08-01,Servicio de deuda,-13315
+2025-08-01,Inversión,-2140
+2025-09-01,Cobros,629653
+2025-09-01,Proveedores,-361053
+2025-09-01,Gastos operativos,-188192
+2025-09-01,Impuestos,-12260
+2025-09-01,Servicio de deuda,-13283
+2025-09-01,Inversión,-4719
+2025-10-01,Cobros,569810
+2025-10-01,Proveedores,-340138
+2025-10-01,Gastos operativos,-189475
+2025-10-01,Impuestos,-5319
+2025-10-01,Servicio de deuda,-13251
+2025-10-01,Inversión,-3284
+2025-11-01,Cobros,555287
+2025-11-01,Proveedores,-343899
+2025-11-01,Gastos operativos,-189101
+2025-11-01,Impuestos,-5113
+2025-11-01,Servicio de deuda,-13219
+2025-11-01,Inversión,-3254
+2025-12-01,Cobros,566539
+2025-12-01,Proveedores,-319464
+2025-12-01,Gastos operativos,-186949
+2025-12-01,Impuestos,-4480
+2025-12-01,Servicio de deuda,-13186
+2025-12-01,Inversión,-4038
+2026-01-01,Cobros,531061
+2026-01-01,Proveedores,-317551
+2026-01-01,Gastos operativos,-189124
+2026-01-01,Impuestos,-3118
+2026-01-01,Servicio de deuda,-13154
+2026-01-01,Inversión,-4531
+2026-02-01,Cobros,529451
+2026-02-01,Proveedores,-328874
+2026-02-01,Gastos operativos,-190038
+2026-02-01,Impuestos,-5709
+2026-02-01,Servicio de deuda,-13122
+2026-02-01,Inversión,-2848
+2026-03-01,Cobros,569432
+2026-03-01,Proveedores,-350542
+2026-03-01,Gastos operativos,-194808
+2026-03-01,Impuestos,-8029
+2026-03-01,Servicio de deuda,-13090
+2026-03-01,Inversión,-14450
+2026-04-01,Cobros,537307
+2026-04-01,Proveedores,-395107
+2026-04-01,Gastos operativos,-197285
+2026-04-01,Impuestos,-10213
+2026-04-01,Servicio de deuda,-13058
+2026-04-01,Inversión,-1310
+2026-05-01,Cobros,583933
+2026-05-01,Proveedores,-427942
+2026-05-01,Gastos operativos,-202406
+2026-05-01,Impuestos,-16370
+2026-05-01,Servicio de deuda,-13025
+2026-05-01,Inversión,-4698
+2026-06-01,Cobros,668365
+2026-06-01,Proveedores,-444687
+2026-06-01,Gastos operativos,-198559
+2026-06-01,Impuestos,-20535
+2026-06-01,Servicio de deuda,-12993
+2026-06-01,Inversión,-4578
+2026-07-01,Cobros,699338
+2026-07-01,Proveedores,-448736
+2026-07-01,Gastos operativos,-202843
+2026-07-01,Impuestos,-19373
+2026-07-01,Servicio de deuda,-12961
+2026-07-01,Inversión,-1219
+2026-08-01,Cobros,725624
+2026-08-01,Proveedores,-452321
+2026-08-01,Gastos operativos,-198481
+2026-08-01,Impuestos,-17371
+2026-08-01,Servicio de deuda,-12929
+2026-08-01,Inversión,-2406
+2026-09-01,Cobros,769275
+2026-09-01,Proveedores,-435977
+2026-09-01,Gastos operativos,-201726
+2026-09-01,Impuestos,-11595
+2026-09-01,Servicio de deuda,-12897
+2026-09-01,Inversión,-4572
+2026-10-01,Cobros,651011
+2026-10-01,Proveedores,-402291
+2026-10-01,Gastos operativos,-203376
+2026-10-01,Impuestos,-11054
+2026-10-01,Servicio de deuda,-12864
+2026-10-01,Inversión,-3347
+2026-11-01,Cobros,699288
+2026-11-01,Proveedores,-396666
+2026-11-01,Gastos operativos,-201465
+2026-11-01,Impuestos,-9866
+2026-11-01,Servicio de deuda,-12832
+2026-11-01,Inversión,-14550

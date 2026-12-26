@@ -1,0 +1,26 @@
+/// Control de escenario: el saldo de caja del que la empresa no quiere bajar.
+table 'Caja mínima'
+	lineageTag: fa0bbf5f-83f8-5109-9ed1-cc5cff4acc82
+
+	/// Saldo mínimo de caja elegido.
+	measure 'Caja mínima elegida' = SELECTEDVALUE('Caja mínima'[Caja mínima], 250000)
+		formatString: \$#,##0
+		lineageTag: 41a4d87c-9356-5929-8993-7483761076af
+
+	column 'Caja mínima'
+		formatString: \$#,##0
+		lineageTag: aaf060f0-7fd0-54bf-9094-91a520e70040
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Caja mínima' = calculated
+		mode: import
+		source = GENERATESERIES(100000, 500000, 25000)
+

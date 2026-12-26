@@ -1,0 +1,65 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "gastos",
+  "displayName": "Gastos",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "month",
+      "target": "spend_matrix",
+      "type": "NoFilter"
+    },
+    {
+      "source": "view",
+      "target": "spend_matrix",
+      "type": "NoFilter"
+    },
+    {
+      "source": "spend_matrix",
+      "target": "rail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "spend_matrix",
+      "target": "brand",
+      "type": "NoFilter"
+    },
+    {
+      "source": "spend_matrix",
+      "target": "page_menu",
+      "type": "NoFilter"
+    },
+    {
+      "source": "spend_matrix",
+      "target": "sample_note",
+      "type": "NoFilter"
+    },
+    {
+      "source": "spend_matrix",
+      "target": "headline",
+      "type": "NoFilter"
+    },
+    {
+      "source": "spend_matrix",
+      "target": "month",
+      "type": "NoFilter"
+    },
+    {
+      "source": "spend_matrix",
+      "target": "view",
+      "type": "NoFilter"
+    },
+    {
+      "source": "spend_matrix",
+      "target": "dept_bars",
+      "type": "NoFilter"
+    },
+    {
+      "source": "spend_matrix",
+      "target": "dept_variance",
+      "type": "NoFilter"
+    }
+  ]
+}

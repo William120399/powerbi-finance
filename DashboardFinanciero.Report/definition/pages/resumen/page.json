@@ -1,0 +1,210 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "resumen",
+  "displayName": "Resumen",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "month",
+      "target": "revenue_trend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "month",
+      "target": "cash_outlook",
+      "type": "NoFilter"
+    },
+    {
+      "source": "view",
+      "target": "revenue_trend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "view",
+      "target": "cash_outlook",
+      "type": "NoFilter"
+    },
+    {
+      "source": "revenue_trend",
+      "target": "rail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "revenue_trend",
+      "target": "brand",
+      "type": "NoFilter"
+    },
+    {
+      "source": "revenue_trend",
+      "target": "page_menu",
+      "type": "NoFilter"
+    },
+    {
+      "source": "revenue_trend",
+      "target": "sample_note",
+      "type": "NoFilter"
+    },
+    {
+      "source": "revenue_trend",
+      "target": "headline",
+      "type": "NoFilter"
+    },
+    {
+      "source": "revenue_trend",
+      "target": "month",
+      "type": "NoFilter"
+    },
+    {
+      "source": "revenue_trend",
+      "target": "view",
+      "type": "NoFilter"
+    },
+    {
+      "source": "revenue_trend",
+      "target": "kpi_values",
+      "type": "NoFilter"
+    },
+    {
+      "source": "revenue_trend",
+      "target": "kpi_notes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "revenue_trend",
+      "target": "ebitda_bridge",
+      "type": "NoFilter"
+    },
+    {
+      "source": "revenue_trend",
+      "target": "product_table",
+      "type": "NoFilter"
+    },
+    {
+      "source": "revenue_trend",
+      "target": "cash_outlook",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cash_outlook",
+      "target": "rail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cash_outlook",
+      "target": "brand",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cash_outlook",
+      "target": "page_menu",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cash_outlook",
+      "target": "sample_note",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cash_outlook",
+      "target": "headline",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cash_outlook",
+      "target": "month",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cash_outlook",
+      "target": "view",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cash_outlook",
+      "target": "kpi_values",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cash_outlook",
+      "target": "kpi_notes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cash_outlook",
+      "target": "revenue_trend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cash_outlook",
+      "target": "ebitda_bridge",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cash_outlook",
+      "target": "product_table",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ebitda_bridge",
+      "target": "rail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ebitda_bridge",
+      "target": "brand",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ebitda_bridge",
+      "target": "page_menu",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ebitda_bridge",
+      "target": "sample_note",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ebitda_bridge",
+      "target": "headline",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ebitda_bridge",
+      "target": "month",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ebitda_bridge",
+      "target": "view",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ebitda_bridge",
+      "target": "kpi_values",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ebitda_bridge",
+      "target": "kpi_notes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ebitda_bridge",
+      "target": "revenue_trend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ebitda_bridge",
+      "target": "product_table",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ebitda_bridge",
+      "target": "cash_outlook",
+      "type": "NoFilter"
+    }
+  ]
+}
